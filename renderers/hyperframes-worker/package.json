@@ -1,0 +1,17 @@
+{
+  "name": "mengwei-hyperframes-worker",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "render": "node scripts/render.mjs"
+  },
+  "dependencies": {
+    "@hyperframes/engine": "latest",
+    "@hyperframes/producer": "latest",
+    "@hyperframes/studio": "latest"
+  }
+}

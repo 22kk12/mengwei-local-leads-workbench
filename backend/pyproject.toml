@@ -1,0 +1,31 @@
+[project]
+name = "matrix-local-workbench-backend"
+version = "0.1.0"
+description = "Local-first matrix SaaS backend skeleton for 梦未同城获客系统"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi==0.136.0",
+  "openai>=1.0.0,<2.0.0",
+  "playwright",
+  "psutil>=5.9.0,<8.0.0",
+  "pydantic==2.13.3",
+  "SQLAlchemy==2.0.49",
+  "uvicorn[standard]==0.44.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx==0.28.1",
+  "pytest==9.0.3",
+]
+
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

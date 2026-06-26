@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>梦未获客 - 正式授权后台</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f7fb;
+        --panel: #ffffff;
+        --ink: #172033;
+        --muted: #6b7280;
+        --line: #dde3ee;
+        --blue: #2463eb;
+        --blue-soft: #eef4ff;
+        --green: #15803d;
+        --green-soft: #ecfdf3;
+        --red: #b91c1c;
+        --red-soft: #fff1f2;
+        --amber: #b45309;
+        --amber-soft: #fff7ed;
+        font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); }
+      .layout { min-height: 100vh; display: grid; grid-template-columns: 236px 1fr; }
+      .sidebar { padding: 22px 16px; background: #111827; color: #fff; }
+      .brand { padding: 8px 10px 20px; border-bottom: 1px solid rgba(255,255,255,.12); }
+      .brand h1 { margin: 0; font-size: 20px; }
+      .brand p { margin: 8px 0 0; color: rgba(255,255,255,.64); font-size: 12px; line-height: 1.6; }
+      .nav-title { margin: 20px 10px 10px; color: rgba(255,255,255,.48); font-size: 12px; }
+      .nav-link {
+        width: 100%;
+        margin: 4px 0;
+        padding: 10px 12px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: rgba(255,255,255,.86);
+        text-align: left;
+        cursor: pointer;
+      }
+      .nav-link.active, .nav-link:hover { background: rgba(255,255,255,.12); color: #fff; }
+      .logout-btn {
+        width: calc(100% - 20px);
+        margin: 28px 10px 0;
+        padding: 10px;
+        border: 1px solid rgba(255,255,255,.16);
+        border-radius: 8px;
+        background: transparent;
+        color: #fff;
+        cursor: pointer;
+      }
+      .main { padding: 22px; }
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: flex-start;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar h2 { margin: 0; font-size: 24px; }
+      .topbar p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+      .env { max-width: 520px; color: var(--muted); font-size: 12px; text-align: right; word-break: break-all; }
+      .section { display: none; margin-top: 18px; }
+      .section.active { display: block; }
+      .grid { display: grid; gap: 14px; }
+      .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .card {
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+      }
+      .stat-label { color: var(--muted); font-size: 13px; }
+      .stat-value { margin-top: 8px; font-size: 28px; font-weight: 700; }
+      .section-head { display: flex; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+      .section-head h3 { margin: 0; font-size: 18px; }
+      .section-head p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+      .toolbar { display: grid; grid-template-columns: 1fr 160px 160px auto; gap: 10px; margin-bottom: 12px; }
+      .form-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+      .field { display: flex; flex-direction: column; gap: 6px; }
+      .field.span-2 { grid-column: span 2; }
+      .field.span-4 { grid-column: span 4; }
+      label { font-size: 13px; font-weight: 700; }
+      input, select, textarea, button { font: inherit; }
+      input, select, textarea {
+        width: 100%;
+        padding: 10px 11px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        color: var(--ink);
+      }
+      textarea { min-height: 78px; resize: vertical; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 12px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .btn-primary { background: var(--blue); color: #fff; }
+      .btn-secondary { background: #fff; border-color: var(--line); color: var(--ink); }
+      .btn-danger { background: var(--red-soft); border-color: #fecdd3; color: var(--red); }
+      .btn-success { background: var(--green-soft); border-color: #bbf7d0; color: var(--green); }
+      .table-shell { overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+      table { width: 100%; min-width: 1040px; border-collapse: collapse; }
+      th, td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 13px; }
+      thead { background: #f8fafc; }
+      .tag { display: inline-flex; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+      .tag-active { background: var(--green-soft); color: var(--green); }
+      .tag-unused { background: var(--blue-soft); color: var(--blue); }
+      .tag-expired { background: var(--amber-soft); color: var(--amber); }
+      .tag-frozen, .tag-revoked, .tag-blocked { background: var(--red-soft); color: var(--red); }
+      .tag-success { background: var(--green-soft); color: var(--green); }
+      .muted { color: var(--muted); }
+      .status-message { min-height: 22px; margin-top: 12px; font-size: 13px; }
+      .status-message.error { color: var(--red); }
+      .status-message.success { color: var(--green); }
+      @media (max-width: 1080px) {
+        .layout { grid-template-columns: 1fr; }
+        .sidebar { display: block; }
+        .stats, .form-grid, .toolbar { grid-template-columns: 1fr; }
+        .field.span-2, .field.span-4 { grid-column: span 1; }
+        .topbar { display: block; }
+        .env { margin-top: 12px; text-align: left; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <h1>梦未授权后台</h1>
+          <p>正式版只管理授权、设备、版本策略和登录异常。</p>
+        </div>
+        <div class="nav-title">后台菜单</div>
+        <button class="nav-link active" data-section="overview">总览</button>
+        <button class="nav-link" data-section="versions">版本策略</button>
+        <button class="nav-link" data-section="licenses">激活码中心</button>
+        <button class="nav-link" data-section="devices">设备中心</button>
+        <button class="nav-link" data-section="alerts">异常登录提醒</button>
+        <button class="logout-btn" id="logout-button" type="button">退出后台</button>
+      </aside>
+
+      <section class="main">
+        <header class="topbar">
+          <div>
+            <h2>正式授权后台</h2>
+            <p>客户端前台、客户业务数据和 AI 大脑后续分开部署；这里不处理 SEO/GEO/发布业务。</p>
+          </div>
+          <div class="env" id="env-text">运行环境读取中...</div>
+        </header>
+
+        <section class="section active" id="section-overview">
+          <div class="grid stats">
+            <article class="card"><div class="stat-label">激活码总数</div><div class="stat-value" id="stat-total">0</div></article>
+            <article class="card"><div class="stat-label">生效中</div><div class="stat-value" id="stat-active">0</div></article>
+            <article class="card"><div class="stat-label">冻结/作废</div><div class="stat-value" id="stat-locked">0</div></article>
+            <article class="card"><div class="stat-label">异常登录</div><div class="stat-value" id="stat-alerts">0</div></article>
+          </div>
+        </section>
+
+        <section class="section" id="section-versions">
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <h3>当前客户端版本 / 强制升级策略</h3>
+                <p>正式包上线后，只在这里控制版本号、最低可用版本和是否强制升级。</p>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label for="version-current">当前版本</label><input id="version-current" placeholder="1.0.0" /></div>
+              <div class="field"><label for="version-minimum">最低可用版本</label><input id="version-minimum" placeholder="1.0.0" /></div>
+              <div class="field"><label for="version-force">升级策略</label><select id="version-force"><option value="false">不强制</option><option value="true">强制升级</option></select></div>
+              <div class="field"><label for="version-url">下载地址</label><input id="version-url" placeholder="https://..." /></div>
+              <div class="field span-4"><label for="version-notes">版本备注</label><textarea id="version-notes"></textarea></div>
+            </div>
+            <div class="status-message" id="version-status"></div>
+            <div style="margin-top: 12px; display:flex; justify-content:flex-end;"><button class="btn btn-primary" id="save-version-button" type="button">保存版本策略</button></div>
+          </div>
+        </section>
+
+        <section class="section" id="section-licenses">
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <h3>激活码中心</h3>
+                <p>生成激活码、查看激活码、冻结/解冻、作废、换码和备注。</p>
+              </div>
+              <button class="btn btn-secondary" id="refresh-button" type="button">刷新</button>
+            </div>
+            <div class="toolbar">
+              <input id="search-keyword" placeholder="按客户名搜索" />
+              <select id="status-filter">
+                <option value="">全部状态</option>
+                <option value="unused">未激活</option>
+                <option value="active">生效中</option>
+                <option value="expired">已过期</option>
+                <option value="frozen">已冻结</option>
+                <option value="revoked">已作废</option>
+              </select>
+              <select id="role-filter"><option value="">全部角色</option><option value="client">客户</option><option value="admin">管理员</option></select>
+              <button class="btn btn-primary" type="button" data-section-jump="generator">生成激活码</button>
+            </div>
+            <div class="table-shell">
+              <table>
+                <thead><tr><th>客户</th><th>激活码</th><th>套餐</th><th>到期时间</th><th>状态</th><th>设备</th><th>备注</th><th>操作</th></tr></thead>
+                <tbody id="license-table-body"><tr><td colspan="8" class="muted">加载中...</td></tr></tbody>
+              </table>
+            </div>
+            <div class="status-message" id="license-status"></div>
+          </div>
+        </section>
+
+        <section class="section" id="section-generator">
+          <div class="card">
+            <div class="section-head"><div><h3>生成激活码</h3><p>正式客户只生成正式授权码，测试包不要混进正式库。</p></div></div>
+            <div class="form-grid">
+              <div class="field"><label for="customer-name">客户名称</label><input id="customer-name" /></div>
+              <div class="field"><label for="plan-name">套餐名称</label><input id="plan-name" /></div>
+              <div class="field"><label for="license-role">角色</label><select id="license-role"><option value="client">客户</option><option value="admin">管理员</option></select></div>
+              <div class="field"><label for="max-devices">设备上限</label><input id="max-devices" type="number" min="1" max="20" value="1" /></div>
+              <div class="field"><label for="duration-type">授权时长</label><select id="duration-type"><option value="month">按月</option><option value="year">按年</option><option value="lifetime">长期</option></select></div>
+              <div class="field"><label for="duration-value">时长数量</label><input id="duration-value" type="number" min="1" max="60" value="1" /></div>
+              <div class="field span-2"><label for="custom-code">自定义激活码</label><input id="custom-code" placeholder="不填则自动生成" /></div>
+              <div class="field span-4"><label for="notes">备注</label><textarea id="notes"></textarea></div>
+            </div>
+            <div class="status-message" id="form-status"></div>
+            <div style="margin-top: 12px; display:flex; gap:10px; justify-content:flex-end;">
+              <button class="btn btn-secondary" type="button" data-section-jump="licenses">返回列表</button>
+              <button class="btn btn-primary" id="create-button" type="button">生成</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="section-devices">
+          <div class="card">
+            <div class="section-head">
+              <div><h3>设备中心</h3><p>查看当前绑定设备、解绑设备、最近登录设备。</p></div>
+            </div>
+            <div class="table-shell">
+              <table>
+                <thead><tr><th>客户</th><th>设备名称</th><th>设备指纹</th><th>绑定时间</th><th>最近登录</th><th>操作</th></tr></thead>
+                <tbody id="device-table-body"><tr><td colspan="6" class="muted">加载中...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="section-alerts">
+          <div class="card">
+            <div class="section-head">
+              <div><h3>异常登录提醒</h3><p>重点看被拦截的设备、作废/冻结/过期码尝试和异机登录。</p></div>
+              <button class="btn btn-secondary" id="refresh-alerts-button" type="button">刷新</button>
+            </div>
+            <div class="table-shell">
+              <table>
+                <thead><tr><th>时间</th><th>客户</th><th>状态</th><th>设备</th><th>原因</th><th>激活码</th></tr></thead>
+                <tbody id="alert-table-body"><tr><td colspan="6" class="muted">加载中...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script>
+      const sections = Object.fromEntries(Array.from(document.querySelectorAll(".section")).map((item) => [item.id.replace("section-", ""), item]));
+      const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+      const envText = document.getElementById("env-text");
+      const statusFilter = document.getElementById("status-filter");
+      const roleFilter = document.getElementById("role-filter");
+      const searchKeyword = document.getElementById("search-keyword");
+      const tableBody = document.getElementById("license-table-body");
+      const deviceTableBody = document.getElementById("device-table-body");
+      const alertTableBody = document.getElementById("alert-table-body");
+      const licenseStatus = document.getElementById("license-status");
+      const formStatus = document.getElementById("form-status");
+      const versionStatus = document.getElementById("version-status");
+      const statTotal = document.getElementById("stat-total");
+      const statActive = document.getElementById("stat-active");
+      const statLocked = document.getElementById("stat-locked");
+      const statAlerts = document.getElementById("stat-alerts");
+      const fields = {
+        customerName: document.getElementById("customer-name"),
+        planName: document.getElementById("plan-name"),
+        role: document.getElementById("license-role"),
+        durationType: document.getElementById("duration-type"),
+        durationValue: document.getElementById("duration-value"),
+        maxDevices: document.getElementById("max-devices"),
+        customCode: document.getElementById("custom-code"),
+        notes: document.getElementById("notes"),
+      };
+      const versionFields = {
+        current: document.getElementById("version-current"),
+        minimum: document.getElementById("version-minimum"),
+        force: document.getElementById("version-force"),
+        url: document.getElementById("version-url"),
+        notes: document.getElementById("version-notes"),
+      };
+      let allLicenses = [];
+      let allEvents = [];
+
+      function activateSection(name) {
+        navLinks.forEach((item) => item.classList.toggle("active", item.dataset.section === name));
+        Object.entries(sections).forEach(([key, item]) => item.classList.toggle("active", key === name));
+      }
+      function escapeHtml(value) {
+        return String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+      }
+      function setStatus(target, message, kind = "") {
+        target.textContent = message || "";
+        target.className = `status-message ${kind}`.trim();
+      }
+      async function requestJson(url, options = {}) {
+        const response = await fetch(url, { headers: { "Content-Type": "application/json", ...(options.headers || {}) }, ...options });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(typeof payload.detail === "string" ? payload.detail : "请求失败");
+        return payload;
+      }
+      function formatDateTime(value) {
+        if (!value) return "长期有效";
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return value;
+        return date.toLocaleString("zh-CN", { hour12: false });
+      }
+      function statusText(status) {
+        return { active: "生效中", expired: "已过期", frozen: "已冻结", revoked: "已作废", unused: "未激活", blocked: "已拦截", success: "成功" }[status] || status;
+      }
+      function statusClass(status) {
+        if (status === "active" || status === "success") return "tag tag-active tag-success";
+        if (status === "expired") return "tag tag-expired";
+        if (status === "frozen" || status === "revoked" || status === "blocked") return `tag tag-${status}`;
+        return "tag tag-unused";
+      }
+      function buildExpiresAt() {
+        if (fields.durationType.value === "lifetime") return null;
+        const target = new Date();
+        const amount = Number(fields.durationValue.value || 1);
+        if (fields.durationType.value === "year") target.setFullYear(target.getFullYear() + amount);
+        else target.setMonth(target.getMonth() + amount);
+        return target.toISOString();
+      }
+      function resetForm() {
+        fields.customerName.value = "";
+        fields.planName.value = "";
+        fields.role.value = "client";
+        fields.durationType.value = "month";
+        fields.durationValue.value = 1;
+        fields.maxDevices.value = 1;
+        fields.customCode.value = "";
+        fields.notes.value = "";
+      }
+      async function loadRuntimeInfo() {
+        try {
+          const payload = await requestJson("/admin/runtime-info");
+          envText.textContent = `环境：${payload.env_label || payload.env_key || "-"} | 数据库：${payload.database_url || "-"} | 运行目录：${payload.runtime_dir || "-"}`;
+        } catch (error) {
+          envText.textContent = error.message || "运行环境读取失败";
+        }
+      }
+      async function loadVersionPolicy() {
+        const payload = await requestJson("/api/v1/licenses/version-policy");
+        versionFields.current.value = payload.current_version || "";
+        versionFields.minimum.value = payload.minimum_supported_version || "";
+        versionFields.force.value = String(Boolean(payload.force_upgrade));
+        versionFields.url.value = payload.download_url || "";
+        versionFields.notes.value = payload.release_notes || "";
+      }
+      async function saveVersionPolicy() {
+        try {
+          const payload = await requestJson("/api/v1/licenses/version-policy", {
+            method: "PUT",
+            body: JSON.stringify({
+              platform: "desktop",
+              current_version: versionFields.current.value.trim(),
+              minimum_supported_version: versionFields.minimum.value.trim(),
+              force_upgrade: versionFields.force.value === "true",
+              download_url: versionFields.url.value.trim(),
+              release_notes: versionFields.notes.value.trim(),
+            }),
+          });
+          setStatus(versionStatus, `已保存：${payload.current_version}`, "success");
+        } catch (error) {
+          setStatus(versionStatus, error.message || "保存失败", "error");
+        }
+      }
+      function updateStats() {
+        statTotal.textContent = String(allLicenses.length);
+        statActive.textContent = String(allLicenses.filter((item) => item.status === "active").length);
+        statLocked.textContent = String(allLicenses.filter((item) => item.status === "frozen" || item.status === "revoked").length);
+        statAlerts.textContent = String(allEvents.filter((item) => item.status === "blocked" || item.status === "not_found").length);
+      }
+      function filteredLicenses() {
+        const status = statusFilter.value;
+        const role = roleFilter.value;
+        const keyword = searchKeyword.value.trim().toLowerCase();
+        return allLicenses.filter((item) => (!status || item.status === status) && (!role || item.role === role) && (!keyword || item.customer_name.toLowerCase().includes(keyword)));
+      }
+      function renderLicenses() {
+        const rows = filteredLicenses();
+        if (!rows.length) {
+          tableBody.innerHTML = '<tr><td colspan="8" class="muted">暂无激活码</td></tr>';
+          return;
+        }
+        tableBody.innerHTML = rows.map((item) => `
+          <tr>
+            <td>${escapeHtml(item.customer_name)}</td>
+            <td>${escapeHtml(item.code)}</td>
+            <td>${escapeHtml(item.plan_name || "-")}</td>
+            <td>${escapeHtml(formatDateTime(item.expires_at))}</td>
+            <td><span class="${statusClass(item.status)}">${statusText(item.status)}</span></td>
+            <td>${escapeHtml(item.bound_device_count)} / ${escapeHtml(item.max_devices)}</td>
+            <td>${escapeHtml(item.notes || "-")}</td>
+            <td><div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-secondary" data-action="copy" data-code="${escapeHtml(item.code)}">复制</button>
+              ${item.status === "frozen" ? `<button class="btn btn-success" data-action="unfreeze" data-id="${item.id}">解冻</button>` : `<button class="btn btn-danger" data-action="freeze" data-id="${item.id}">冻结</button>`}
+              <button class="btn btn-danger" data-action="revoke" data-id="${item.id}">作废</button>
+              <button class="btn btn-secondary" data-action="rotate" data-id="${item.id}">换码</button>
+              <button class="btn btn-secondary" data-action="note" data-id="${item.id}" data-note="${escapeHtml(item.notes || "")}">备注</button>
+            </div></td>
+          </tr>
+        `).join("");
+      }
+      function renderDevices() {
+        const rows = [];
+        for (const license of allLicenses) {
+          for (const device of license.bound_devices || []) rows.push({ license, device });
+        }
+        if (!rows.length) {
+          deviceTableBody.innerHTML = '<tr><td colspan="6" class="muted">暂无绑定设备</td></tr>';
+          return;
+        }
+        deviceTableBody.innerHTML = rows.map(({ license, device }) => `
+          <tr>
+            <td>${escapeHtml(license.customer_name)}</td>
+            <td>${escapeHtml(device.device_name || "-")}</td>
+            <td>${escapeHtml(device.device_fingerprint)}</td>
+            <td>${escapeHtml(formatDateTime(device.bound_at))}</td>
+            <td>${escapeHtml(formatDateTime(device.last_seen_at))}</td>
+            <td><button class="btn btn-danger" data-action="unbind-one" data-id="${license.id}" data-device="${escapeHtml(device.device_fingerprint)}">解绑</button></td>
+          </tr>
+        `).join("");
+      }
+      function renderAlerts() {
+        if (!allEvents.length) {
+          alertTableBody.innerHTML = '<tr><td colspan="6" class="muted">暂无登录记录</td></tr>';
+          return;
+        }
+        alertTableBody.innerHTML = allEvents.map((item) => `
+          <tr>
+            <td>${escapeHtml(formatDateTime(item.created_at))}</td>
+            <td>${escapeHtml(item.customer_name || "-")}</td>
+            <td><span class="${statusClass(item.status)}">${statusText(item.status)}</span></td>
+            <td>${escapeHtml(item.device_name || item.device_fingerprint || "-")}</td>
+            <td>${escapeHtml(item.reason || "-")}</td>
+            <td>${escapeHtml(item.license_code || "-")}</td>
+          </tr>
+        `).join("");
+      }
+      async function loadLicenses() {
+        allLicenses = await requestJson("/api/v1/licenses");
+        renderLicenses();
+        renderDevices();
+        updateStats();
+      }
+      async function loadEvents() {
+        allEvents = await requestJson("/api/v1/licenses/login-events?limit=200");
+        renderAlerts();
+        updateStats();
+      }
+      async function createLicense() {
+        const customerName = fields.customerName.value.trim();
+        if (!customerName) {
+          setStatus(formStatus, "请填写客户名称", "error");
+          return;
+        }
+        try {
+          const payload = await requestJson("/api/v1/licenses", {
+            method: "POST",
+            body: JSON.stringify({
+              customer_name: customerName,
+              plan_name: fields.planName.value.trim() || null,
+              role: fields.role.value,
+              expires_at: buildExpiresAt(),
+              max_devices: Number(fields.maxDevices.value || 1),
+              notes: fields.notes.value.trim() || null,
+              code: fields.customCode.value.trim() || null,
+            }),
+          });
+          setStatus(formStatus, `已生成：${payload.code}`, "success");
+          resetForm();
+          activateSection("licenses");
+          await loadLicenses();
+        } catch (error) {
+          setStatus(formStatus, error.message || "生成失败", "error");
+        }
+      }
+      async function patchLicense(id, body) {
+        return requestJson(`/api/v1/licenses/${id}`, { method: "PATCH", body: JSON.stringify(body) });
+      }
+      async function handleAction(event) {
+        const button = event.target.closest("button[data-action]");
+        if (!button) return;
+        const { action, id, code, device } = button.dataset;
+        try {
+          if (action === "copy") {
+            await navigator.clipboard.writeText(code || "");
+            setStatus(licenseStatus, "已复制激活码", "success");
+            return;
+          }
+          if (action === "freeze") await patchLicense(Number(id), { status: "frozen" });
+          if (action === "unfreeze") await patchLicense(Number(id), { status: "active" });
+          if (action === "revoke") {
+            if (!window.confirm("确定作废这个激活码？作废后客户不能继续登录。")) return;
+            await requestJson(`/api/v1/licenses/${id}/revoke`, { method: "POST" });
+          }
+          if (action === "rotate") {
+            if (!window.confirm("确定换码？默认会清空当前绑定设备。")) return;
+            await requestJson(`/api/v1/licenses/${id}/rotate-code`, { method: "POST", body: JSON.stringify({ clear_devices: true }) });
+          }
+          if (action === "note") {
+            const nextNote = window.prompt("备注", button.dataset.note || "");
+            if (nextNote === null) return;
+            await patchLicense(Number(id), { notes: nextNote });
+          }
+          if (action === "unbind-one") {
+            if (!window.confirm("确定解绑这个设备？")) return;
+            await requestJson(`/api/v1/licenses/${id}/unbind-device`, { method: "POST", body: JSON.stringify({ device_fingerprint: device }) });
+          }
+          setStatus(licenseStatus, "操作完成", "success");
+          await loadLicenses();
+          await loadEvents();
+        } catch (error) {
+          setStatus(licenseStatus, error.message || "操作失败", "error");
+        }
+      }
+      async function logoutAdmin() {
+        try { await fetch("/admin/logout", { method: "POST" }); } finally { window.location.href = "/admin/login"; }
+      }
+      navLinks.forEach((button) => button.addEventListener("click", () => activateSection(button.dataset.section)));
+      document.querySelectorAll("[data-section-jump]").forEach((button) => button.addEventListener("click", () => activateSection(button.dataset.sectionJump)));
+      document.getElementById("logout-button").addEventListener("click", logoutAdmin);
+      document.getElementById("refresh-button").addEventListener("click", loadLicenses);
+      document.getElementById("refresh-alerts-button").addEventListener("click", loadEvents);
+      document.getElementById("create-button").addEventListener("click", createLicense);
+      document.getElementById("save-version-button").addEventListener("click", saveVersionPolicy);
+      statusFilter.addEventListener("change", renderLicenses);
+      roleFilter.addEventListener("change", renderLicenses);
+      searchKeyword.addEventListener("input", renderLicenses);
+      tableBody.addEventListener("click", handleAction);
+      deviceTableBody.addEventListener("click", handleAction);
+      void loadRuntimeInfo();
+      void loadVersionPolicy();
+      void loadEvents();
+      void loadLicenses();
+    </script>
+  </body>
+</html>

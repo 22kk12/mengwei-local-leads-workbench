@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>梦未获客工作台 - 授权后台登录</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #eef4ff;
+        --card: #ffffff;
+        --line: #dbe2f0;
+        --text: #0f172a;
+        --muted: #64748b;
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at top left, #dbeafe 0%, #eef4ff 42%, #f8fafc 100%);
+        color: var(--text);
+      }
+      .page {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      .shell {
+        width: min(1080px, 100%);
+        display: grid;
+        gap: 24px;
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+      .hero, .panel {
+        border-radius: 24px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        box-shadow: 0 20px 60px rgba(37, 99, 235, 0.08);
+      }
+      .hero {
+        padding: 36px;
+        background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%);
+        color: #fff;
+      }
+      .hero h1 {
+        margin: 0;
+        font-size: 34px;
+        line-height: 1.35;
+      }
+      .hero p {
+        margin: 14px 0 0;
+        line-height: 1.9;
+        color: rgba(255, 255, 255, 0.92);
+      }
+      .hero ul {
+        margin: 24px 0 0;
+        padding-left: 18px;
+        line-height: 1.9;
+        color: rgba(255, 255, 255, 0.9);
+      }
+      .panel {
+        padding: 32px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: #eff6ff;
+        color: var(--primary);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      h2 {
+        margin: 18px 0 8px;
+        font-size: 30px;
+      }
+      .desc {
+        margin: 0 0 24px;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      label {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      input {
+        width: 100%;
+        padding: 13px 14px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--text);
+        font: inherit;
+      }
+      input:focus {
+        outline: none;
+        border-color: #93c5fd;
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+      }
+      button {
+        width: 100%;
+        margin-top: 8px;
+        padding: 13px 16px;
+        border: 0;
+        border-radius: 14px;
+        background: var(--primary);
+        color: #fff;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button:hover { background: var(--primary-dark); }
+      button:disabled { cursor: not-allowed; opacity: 0.65; }
+      .hint {
+        margin-top: 16px;
+        padding: 14px 16px;
+        border-radius: 16px;
+        background: #f8fafc;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.8;
+      }
+      .status {
+        min-height: 22px;
+        margin-top: 12px;
+        font-size: 14px;
+      }
+      .status.error { color: #dc2626; }
+      .status.success { color: #16a34a; }
+      @media (max-width: 900px) {
+        .shell { grid-template-columns: 1fr; }
+        .hero { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="shell">
+        <section class="hero">
+          <h1>梦未获客工作台<br />独立授权管理后台</h1>
+          <p>
+            这里专门用于生成激活码、冻结授权、续期与解绑设备。客户桌面端只负责输入激活码，
+            不会看到任何后台管理能力。
+          </p>
+          <ul>
+            <li>支持管理员登录保护，避免客户直接访问后台。</li>
+            <li>激活码支持按月、按年、终身三种时效配置。</li>
+            <li>设备绑定校验独立生效，防止一码多机滥用。</li>
+          </ul>
+        </section>
+
+        <section class="panel">
+          <span class="eyebrow">系统授权 / 后台登录</span>
+          <h2>管理员登录</h2>
+          <p class="desc">请输入授权后台管理员账号和密码，登录后即可进入激活码列表与生成中心。</p>
+
+          <form id="login-form">
+            <div class="field">
+              <label for="username">管理员账号</label>
+              <input id="username" name="username" placeholder="请输入管理员账号" value="admin" />
+            </div>
+            <div class="field">
+              <label for="password">登录密码</label>
+              <input id="password" name="password" type="password" placeholder="请输入登录密码" />
+            </div>
+            <button id="login-button" type="submit">进入授权后台</button>
+            <div id="status" class="status"></div>
+          </form>
+
+          <div class="hint">
+            本地联调默认管理员账号为 <strong>admin</strong>。如果你后续把后台部署到服务器，只需要把
+            <code>ADMIN_WEB_USERNAME</code>、<code>ADMIN_WEB_PASSWORD_HASH</code>、
+            <code>ADMIN_WEB_PASSWORD_SALT</code> 和 <code>ADMIN_WEB_SESSION_SECRET</code>
+            改成正式值即可。
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      const form = document.getElementById("login-form");
+      const button = document.getElementById("login-button");
+      const status = document.getElementById("status");
+
+      function setStatus(message, kind = "") {
+        status.textContent = message || "";
+        status.className = `status ${kind}`.trim();
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        button.disabled = true;
+        setStatus("正在验证后台登录信息...");
+
+        try {
+          const response = await fetch("/admin/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              username: document.getElementById("username").value,
+              password: document.getElementById("password").value,
+            }),
+          });
+          const payload = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            throw new Error(typeof payload.detail === "string" ? payload.detail : "后台登录失败");
+          }
+          setStatus("登录成功，正在进入授权后台...", "success");
+          window.location.href = payload.redirect || "/admin/licenses";
+        } catch (error) {
+          setStatus(error.message || "后台登录失败", "error");
+        } finally {
+          button.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>

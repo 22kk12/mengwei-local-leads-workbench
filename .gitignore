@@ -1,0 +1,84 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+!**/.env.example
+!scripts/package-assets/*.env.example
+
+# Python
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+**/.pytest_cache/
+.pytest_tmp/
+**/.pytest_tmp/
+pytest-cache-files-*/
+**/pytest-cache-files-*/
+pytesttmp/
+**/pytesttmp/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+**/*.egg-info/
+
+# Node / frontend
+node_modules/
+**/node_modules/
+frontend/dist/
+frontend/logs/
+frontend/run-logs/
+frontend/*.log
+coverage/
+**/coverage/
+
+# Rust / Tauri
+src-tauri/target/
+
+# Build outputs and packaged binaries
+dist/
+**/dist/
+backend/build/
+backend/dist/
+backend/dist-*/
+backend/dist-test-*/
+*.exe
+*.pkg
+*.pyz
+*.msi
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.rar
+
+# Runtime data, browser profiles, logs, databases
+data/
+backend/data/
+dist-private/
+.runtime/
+.logs/
+logs/
+**/logs/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.sqlite3-journal
+*.db-shm
+*.db-wal
+*.sqlite-shm
+*.sqlite-wal
+
+# Local editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local third-party checkouts are documented in third_party/README.md.
+third_party/claude-code-auto-video-edit/
