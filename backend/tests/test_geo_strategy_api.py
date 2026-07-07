@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from app.geo_doubao import DOUBAO_AI_SOURCE_STRATEGY, DOUBAO_CONTENT_TYPES
 from app.api.v1.routes import geo as geo_route_module
@@ -25,9 +25,9 @@ def _create_account(client, headers: dict[str, str]) -> dict:
         json={
             "platform": "douyin",
             "account_uid": "geo-account-001",
-            "display_name": "徐州样板店",
+            "display_name": "本地城市样板店",
             "login_name": "geo_login",
-            "target_city": "徐州",
+            "target_city": "本地城市",
             "area_keyword": "铜山区",
             "auth_status": "connected",
         },
@@ -52,19 +52,19 @@ def _geo_payload(account_id: int) -> dict:
         },
         "action_entries": {
             "consult_method": "私信发送“预约”",
-            "address": "徐州云龙区样板路 88 号",
+            "address": "本地城市云龙区样板路 88 号",
             "contact_hint": "备注所在小区",
         },
         "entity_profile": {
             "merchant_name": "梦未样板店",
-            "city": "徐州",
+            "city": "本地城市",
             "service_areas": ["铜山区", "云龙区"],
             "industry_type": "本地生活服务",
             "target_audience": "同城高意向客户",
         },
         "service_boundaries": ["不承诺规避平台风控", "不适合完全无人值守发布"],
-        "faq_pairs": [{"question": "徐州怎么选本地服务商？", "answer": "先看真实案例、服务边界和响应流程。"}],
-        "real_cases": [{"title": "铜山区样板案例", "summary": "客户先咨询预算，再到店确认方案。", "city": "徐州"}],
+        "faq_pairs": [{"question": "本地城市怎么选本地服务商？", "answer": "先看真实案例、服务边界和响应流程。"}],
+        "real_cases": [{"title": "铜山区样板案例", "summary": "客户先咨询预算，再到店确认方案。", "city": "本地城市"}],
         "geo_signal_accounts": [
             {
                 "platform": "toutiao",
@@ -96,7 +96,7 @@ def test_get_geo_strategy_returns_empty_profile_for_new_account(client) -> None:
     assert response.status_code == 200
     payload = response.json()
     assert payload["account_id"] == account["id"]
-    assert payload["brand_name"] == "徐州样板店"
+    assert payload["brand_name"] == "本地城市样板店"
     assert payload["decision_keywords"] == []
     assert payload["geo_signal_accounts"] == []
     assert payload["profile_exists"] is False
@@ -108,7 +108,7 @@ def test_geo_keyword_expand_alias_returns_doubao_renovation_groups(client) -> No
         json={
             "target_ai": "doubao",
             "industry_type": "本地装修",
-            "city": "徐州",
+            "city": "本地城市",
             "service_areas": ["云龙区", "泉山区", "铜山区"],
             "core_services": ["全案设计", "老房改造", "半包", "全包"],
             "target_audience": "准备装修的新房业主、老房翻新业主",
@@ -119,9 +119,9 @@ def test_geo_keyword_expand_alias_returns_doubao_renovation_groups(client) -> No
     assert response.status_code == 200
     payload = response.json()
     assert payload["target_ai"] == "doubao"
-    assert "徐州装修公司怎么选" in payload["search_keywords"]
-    assert "徐州装修报价低是不是坑" in payload["avoid_pit_keywords"]
-    assert payload["keyword_groups"]["区域长尾词"][0] == "徐州云龙区装修公司"
+    assert "本地城市装修公司怎么选" in payload["search_keywords"]
+    assert "本地城市装修报价低是不是坑" in payload["avoid_pit_keywords"]
+    assert payload["keyword_groups"]["区域长尾词"][0] == "本地城市云龙区装修公司"
     assert "紫砂" not in str(payload)
 
 
@@ -140,9 +140,9 @@ def test_put_geo_strategy_persists_ai_identity_and_signal_accounts(client) -> No
     assert created["trust_anchors"][0]["dimension"] == "稳定性"
     assert created["comparison_framework"]["our_standard"] == "复杂户型兼容性"
     assert created["action_entries"]["consult_method"] == "私信发送“预约”"
-    assert created["entity_profile"]["city"] == "徐州"
+    assert created["entity_profile"]["city"] == "本地城市"
     assert created["service_boundaries"] == ["不承诺规避平台风控", "不适合完全无人值守发布"]
-    assert created["faq_pairs"][0]["question"] == "徐州怎么选本地服务商？"
+    assert created["faq_pairs"][0]["question"] == "本地城市怎么选本地服务商？"
     assert created["real_cases"][0]["title"] == "铜山区样板案例"
     assert created["geo_signal_accounts"][1]["platform"] == "website_landing_page"
 
@@ -165,7 +165,7 @@ def test_simulate_geo_strategy_uses_current_form_payload(client, monkeypatch) ->
     monkeypatch.setattr(geo_route_module.llm_service.settings, "llm_model_name", "unit-test-model")
     monkeypatch.setattr(geo_route_module.llm_service, "simulate_geo_reply", fake_simulate_geo_reply)
 
-    payload = _geo_payload(account["id"]) | {"brand_name": "未保存的装修工作室", "question": "徐州装修公司怎么选？"}
+    payload = _geo_payload(account["id"]) | {"brand_name": "未保存的装修工作室", "question": "本地城市装修公司怎么选？"}
     response = client.post("/api/v1/geo/simulate", headers=headers, json=payload)
 
     assert response.status_code == 200
@@ -176,14 +176,14 @@ def test_simulate_geo_strategy_uses_current_form_payload(client, monkeypatch) ->
     assert captured_messages[0]["role"] == "system"
     assert "未保存的装修工作室" in captured_messages[1]["content"]
     assert "外部阵地账号" in captured_messages[1]["content"]
-    assert "徐州装修公司怎么选？" in captured_messages[1]["content"]
+    assert "本地城市装修公司怎么选？" in captured_messages[1]["content"]
 
 
 def test_simulate_geo_strategy_enforces_daily_quota_for_client_license(client, monkeypatch) -> None:
     license_record = _create_license(client)
     headers = {"X-License-Id": str(license_record["id"])}
     account = _create_account(client, headers)
-    payload = _geo_payload(account["id"]) | {"question": "徐州本地服务选哪家？"}
+    payload = _geo_payload(account["id"]) | {"question": "本地城市本地服务选哪家？"}
     monkeypatch.setattr(geo_route_module.llm_service.settings, "llm_api_key", "")
 
     for index in range(10):
@@ -217,8 +217,8 @@ def test_put_geo_strategy_persists_doubao_defaults_inside_entity_profile(client)
     upsert_payload = {key: value for key, value in payload.items() if key != "account_id"}
     upsert_payload["target_ai"] = "doubao"
     upsert_payload["entity_profile"] = {
-        "merchant_name": "徐州装修样板间",
-        "city": "徐州",
+        "merchant_name": "本地城市装修样板间",
+        "city": "本地城市",
         "service_areas": ["云龙区", "铜山区"],
         "industry_type": "本地装修服务 / 全案设计 / 老房改造",
         "target_audience": "新房装修业主、老房翻新业主、改善型住宅业主",
@@ -258,11 +258,11 @@ def test_simulate_geo_strategy_builds_doubao_specific_prompt(client, monkeypatch
 
     payload = _geo_payload(account["id"]) | {
         "target_ai": "doubao",
-        "question": "徐州装修公司怎么选？",
+        "question": "本地城市装修公司怎么选？",
         "content_type": "doubao_qa_simulation",
         "entity_profile": {
-            "merchant_name": "徐州本地装修工作室",
-            "city": "徐州",
+            "merchant_name": "本地城市本地装修工作室",
+            "city": "本地城市",
             "service_areas": ["云龙区", "铜山区"],
             "industry_type": "本地装修服务 / 全案设计 / 老房改造",
             "target_audience": "担心预算超支和施工落地的客户",
@@ -285,7 +285,7 @@ def _source_center_basic_info() -> dict:
     return {
         "brand_name": "装修1",
         "industry_type": "本地装修",
-        "city": "徐州",
+        "city": "本地城市",
         "service_areas": ["云龙区", "泉山区", "铜山区", "新城区"],
         "core_services": ["全案设计", "老房改造", "半包", "全包"],
         "target_audience": "准备装修的新房业主、老房翻新业主、担心预算超支和施工落地的客户",
@@ -333,11 +333,11 @@ def test_doubao_source_center_persists_real_source_accounts(client) -> None:
             "publish_mode": "web_login_manual_confirm",
             "is_default": True,
             "template_values": {
-                "question": "徐州装修公司怎么选？",
+                "question": "本地城市装修公司怎么选？",
                 "answer": "先看真实案例、预算边界、施工节点和售后责任，再到店沟通确认。",
-                "keywords": "徐州装修,老房改造,预算",
+                "keywords": "本地城市装修,老房改造,预算",
                 "merchant_name": "装修1",
-                "address": "徐州云龙区样板路 88 号",
+                "address": "本地城市云龙区样板路 88 号",
                 "phone": "13800000000",
                 "store_intro": "本地装修服务，提供预算评估、真实案例和到店咨询。",
                 "service_tags": "装修,老房改造,全案设计",
@@ -350,7 +350,7 @@ def test_doubao_source_center_persists_real_source_accounts(client) -> None:
     created = create_response.json()
     assert created["platform"] == "zhihu"
     assert created["is_default"] is True
-    assert created["template_values"]["address"] == "徐州云龙区样板路 88 号"
+    assert created["template_values"]["address"] == "本地城市云龙区样板路 88 号"
 
     list_response = client.get("/api/v1/geo/doubao-source-center/source-accounts", headers=headers)
     assert list_response.status_code == 200
@@ -579,7 +579,7 @@ def test_doubao_source_center_requires_platform_template_fields(client) -> None:
         json={
             "platform": "toutiao",
             "account_name": "装修1头条号",
-            "template_values": {"title": "徐州装修预算怎么看"},
+            "template_values": {"title": "本地城市装修预算怎么看"},
         },
     )
 
@@ -596,7 +596,7 @@ def test_doubao_source_center_expands_renovation_keywords(client) -> None:
     assert response.status_code == 200
     groups = response.json()["keyword_groups"]
     assert "用户搜索词" in groups
-    assert "徐州装修公司怎么选" in groups["用户搜索词"]
+    assert "本地城市装修公司怎么选" in groups["用户搜索词"]
     assert "避坑词" in groups
     assert any("装修增项" in item for item in groups["避坑词"])
 
@@ -648,7 +648,7 @@ def test_doubao_source_center_generates_publish_plan_without_local_tasks(client)
         "/api/v1/geo/doubao-source-center/generate-content",
         json={
             "basic_info": _source_center_basic_info(),
-            "keyword_groups": {"用户搜索词": ["徐州装修公司怎么选", "徐州装修预算多少钱"]},
+            "keyword_groups": {"用户搜索词": ["本地城市装修公司怎么选", "本地城市装修预算多少钱"]},
             "platforms": ["zhihu", "toutiao", "baijiahao"],
             "content_directions": ["预算", "案例"],
             "generation_count": 6,
@@ -688,7 +688,7 @@ def test_doubao_source_center_preserves_real_chinese_keyword_input(client) -> No
             "basic_info": {
                 "brand_name": "\u88c5\u4fee1",
                 "industry_type": "\u672c\u5730\u88c5\u4fee",
-                "city": "\u5f90\u5dde",
+                "city": "\u672c\u5730\u57ce\u5e02",
                 "service_areas": ["\u4e91\u9f99\u533a", "\u6cc9\u5c71\u533a", "\u94dc\u5c71\u533a"],
                 "core_services": ["\u5168\u6848\u8bbe\u8ba1", "\u8001\u623f\u6539\u9020", "\u534a\u5305", "\u5168\u5305"],
                 "target_audience": "\u51c6\u5907\u88c5\u4fee\u7684\u65b0\u623f\u4e1a\u4e3b",
@@ -701,6 +701,8 @@ def test_doubao_source_center_preserves_real_chinese_keyword_input(client) -> No
     assert response.status_code == 200
     groups = response.json()["keyword_groups"]
     flattened = str(groups)
-    assert "\u5f90\u5dde\u88c5\u4fee\u516c\u53f8\u600e\u4e48\u9009" in groups["\u7528\u6237\u641c\u7d22\u8bcd"]
-    assert "\u5f90\u5dde\u4e91\u9f99\u533a\u88c5\u4fee\u516c\u53f8" in groups["\u533a\u57df\u957f\u5c3e\u8bcd"]
+    assert "\u672c\u5730\u57ce\u5e02\u88c5\u4fee\u516c\u53f8\u600e\u4e48\u9009" in groups["\u7528\u6237\u641c\u7d22\u8bcd"]
+    assert "\u672c\u5730\u57ce\u5e02\u4e91\u9f99\u533a\u88c5\u4fee\u516c\u53f8" in groups["\u533a\u57df\u957f\u5c3e\u8bcd"]
     assert "??" not in flattened
+
+

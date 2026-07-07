@@ -1,4 +1,4 @@
-def test_full_resource_chain_and_cascade_delete(client) -> None:
+﻿def test_full_resource_chain_and_cascade_delete(client) -> None:
     merchant = client.post(
         "/api/v1/merchants",
         json={"name": "merchant-alpha", "contact_name": "operator-a", "industry": "retail"},
@@ -489,7 +489,7 @@ def test_local_task_publish_check_requires_obfuscated_video_even_when_original_e
             "account_id": account["id"],
             "target_platform": "douyin",
             "original_video_path": str(original_video),
-            "fission_text": "徐州铜山区装修报价先看半包全包差在哪",
+            "fission_text": "本地城市铜山区装修报价先看半包全包差在哪",
             "target_poi_name": "铜山万达广场",
             "target_city": "Xuzhou",
             "target_zone_tag": "Tongshan",
@@ -549,7 +549,7 @@ def test_local_task_can_be_patched_to_fill_missing_publish_inputs(client, worksp
         json={
             "account_id": account["id"],
             "obfuscated_video_path": str(video_file),
-            "fission_text": "徐州云龙区老房改造预算怎么提前看清楚",
+            "fission_text": "本地城市云龙区老房改造预算怎么提前看清楚",
             "target_poi_id": "yunlong-poi-001",
             "target_poi_name": "云龙万达广场",
             "target_city": "Xuzhou",
@@ -614,7 +614,7 @@ def test_local_task_repair_publish_inputs_autofills_account_and_poi(client, work
             "target_zone_tag": "Yunlong",
             "original_video_path": str(video_file),
             "obfuscated_video_path": str(video_file),
-            "fission_text": "徐州云龙区装修预算提前看清楚",
+            "fission_text": "本地城市云龙区装修预算提前看清楚",
             "status": "failed",
             "failure_reason": "publish_check_failed: missing account and poi",
         },
@@ -677,7 +677,7 @@ def test_local_task_repair_publish_inputs_autofills_unused_rendered_video(
             "account_id": account["id"],
             "target_platform": "douyin",
             "original_video_path": str(render_dir / "source-a.mp4"),
-            "fission_text": "徐州云龙区老房改造预算先看半包和全包差在哪",
+            "fission_text": "本地城市云龙区老房改造预算先看半包和全包差在哪",
             "target_poi_name": "云龙万达广场",
             "target_city": "Xuzhou",
             "target_zone_tag": "Yunlong",
@@ -730,7 +730,7 @@ def test_local_task_repair_publish_inputs_fills_rendered_video_when_original_exi
             "account_id": account["id"],
             "target_platform": "douyin",
             "original_video_path": str(original_video),
-            "fission_text": "徐州云龙区装修预算别只看套餐价",
+            "fission_text": "本地城市云龙区装修预算别只看套餐价",
             "target_poi_name": "云龙万达广场",
             "target_city": "Xuzhou",
             "target_zone_tag": "Yunlong",
@@ -774,7 +774,7 @@ def test_local_task_cleanup_copy_removes_generic_marketing_words(client, workspa
             "target_platform": "douyin",
             "original_video_path": str(video_file),
             "obfuscated_video_path": str(video_file),
-            "fission_text": "我们致力于 专业高效 优质服务！！！ 徐州100平装修预算要先看半包和全包差在哪。",
+            "fission_text": "我们致力于 专业高效 优质服务！！！ 本地城市100平装修预算要先看半包和全包差在哪。",
             "target_poi_name": "云龙万达广场",
             "target_city": "Xuzhou",
             "target_zone_tag": "Yunlong",
@@ -796,3 +796,4 @@ def test_local_task_cleanup_copy_removes_generic_marketing_words(client, workspa
     assert "专业高效" not in payload["cleaned_text"]
     assert payload["publish_check"]["ready"] is True
     assert "generic_marketing_copy" not in {item["code"] for item in payload["publish_check"]["warnings"]}
+

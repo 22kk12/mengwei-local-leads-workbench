@@ -1,4 +1,4 @@
-# 云端同步 Payload 草案
+﻿# 云端同步 Payload 草案
 
 ## 1. GEO 档案上传
 
@@ -11,16 +11,16 @@
     "geo_profile_id": "geo_xxx",
     "merchant_name": "某某装饰",
     "brand_name": "某某装饰",
-    "city": "徐州",
+    "city": "本地城市",
     "service_areas": ["云龙区", "泉山区", "铜山区"],
     "industry_type": "本地装修服务",
     "target_ai": "doubao",
     "target_audience": "准备装修的新房业主、老房翻新业主、改善型住宅业主",
-    "decision_keywords": ["徐州装修公司怎么选", "装修预算", "半包", "全包"],
+    "decision_keywords": ["本地城市装修公司怎么选", "装修预算", "半包", "全包"],
     "trust_anchors": [
       {
         "dimension": "本地案例",
-        "evidence": "徐州本地真实完工案例，可看同小区落地效果"
+        "evidence": "本地城市本地真实完工案例，可看同小区落地效果"
       }
     ],
     "comparison_frameworks": [
@@ -114,7 +114,7 @@
   "tenant_id": "tenant_xxx",
   "license_id": "license_1",
   "poi_cleaning_rule_version": "poi-clean-v0.1.3",
-  "city": "徐州",
+  "city": "本地城市",
   "zone_tag": "云龙区",
   "raw_poi_count": 150,
   "cleaned_poi_count": 96,
@@ -158,3 +158,4 @@
   ]
 }
 ```
+

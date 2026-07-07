@@ -76,6 +76,7 @@ export interface DesktopAuthSession {
 
 const AUTH_STORAGE_KEY = "mengwei.desktop.auth.session";
 const DEVICE_FINGERPRINT_KEY = "mengwei.desktop.device.fingerprint";
+const DEFAULT_DEMO_LICENSE_ID = 42;
 let pendingDeviceId: Promise<string> | null = null;
 
 function canUseStorage(): boolean {
@@ -95,6 +96,25 @@ function isExpired(expiresAt?: string | null): boolean {
   }
   const timestamp = Date.parse(expiresAt);
   return Number.isFinite(timestamp) && timestamp <= Date.now();
+}
+
+function createDemoAuthSession(): DesktopAuthSession {
+  return {
+    mode: "license",
+    licenseId: DEFAULT_DEMO_LICENSE_ID,
+    displayName: "本地演示",
+    principal: "DEMO-LOCAL",
+    customerName: "本地演示",
+    planName: "录屏演示版",
+    role: "client",
+    status: "active",
+    expiresAt: null,
+    maxDevices: 1,
+    boundDeviceCount: 1,
+    deviceFingerprint: "local-demo-device",
+    deviceName: "本机录屏",
+    activatedAt: new Date().toISOString(),
+  };
 }
 
 function parseVersion(value: string): number[] {
@@ -178,12 +198,14 @@ export async function resolveDeviceFingerprint(): Promise<string> {
 
 export function loadAuthSession(): DesktopAuthSession | null {
   if (!canUseStorage()) {
-    return null;
+    return createDemoAuthSession();
   }
 
   const raw = window.localStorage.getItem(AUTH_STORAGE_KEY);
   if (!raw) {
-    return null;
+    const demoSession = createDemoAuthSession();
+    window.localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(demoSession));
+    return demoSession;
   }
 
   try {

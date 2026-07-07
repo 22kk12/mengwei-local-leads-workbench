@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import asyncio
 from datetime import datetime, timedelta, timezone
@@ -578,7 +578,7 @@ def test_scheduler_global_pool_task_is_claimed_by_connected_account(workspace_tm
     previous_store = use_always_on_dispatch_rules(workspace_tmp_path / "global-pool-rules.json")
     published: dict[str, int | str | None] = {}
     poi_choices = [
-        {"name": "徐州云龙万达", "ring": "core", "zone_key": "core_zone", "location": "117.200000,34.260000"},
+        {"name": "本地城市云龙万达", "ring": "core", "zone_key": "core_zone", "location": "117.200000,34.260000"},
     ]
 
     class PoolPublisher(BasePublisher):
@@ -600,7 +600,7 @@ def test_scheduler_global_pool_task_is_claimed_by_connected_account(workspace_tm
             first_item = items[0]
             if isinstance(first_item, SocialAccount):
                 return first_item
-            return next(item for item in items if item["name"] == "徐州云龙万达")
+            return next(item for item in items if item["name"] == "本地城市云龙万达")
 
         monkeypatch.setattr(
             scheduler_module.random,
@@ -619,13 +619,13 @@ def test_scheduler_global_pool_task_is_claimed_by_connected_account(workspace_tm
 
         assert result["platform_work_id"] == f"global-{task_id}"
         assert published["account_id"] == account_id
-        assert published["poi"] == "徐州云龙万达"
+        assert published["poi"] == "本地城市云龙万达"
         with session_factory() as db:
             task = db.get(LocalTask, task_id)
             assert task is not None
             assert task.account_id == account_id
             assert task.status == LOCAL_TASK_STATUS_PUBLISHED
-            assert task.target_poi_name == "徐州云龙万达"
+            assert task.target_poi_name == "本地城市云龙万达"
     finally:
         scheduler_module.dispatch_rule_store = previous_store
         Base.metadata.drop_all(engine)
@@ -1586,3 +1586,4 @@ def seed_global_pool_task(
         db.refresh(account)
         db.refresh(task)
         return task.id, account.id
+

@@ -1,4 +1,4 @@
-from pathlib import Path
+﻿from pathlib import Path
 
 from app.services import FissionCopilot, FissionEngine, LLMService, VideoObfuscator
 from app.services.smart_video_editor import SilenceWindow, SmartVideoEditor
@@ -72,7 +72,7 @@ def test_video_obfuscator_builds_auto_edit_command() -> None:
             trim_start_seconds=0.4,
             output_duration_seconds=8.6,
             normalize_portrait=True,
-            intro_text="徐州装修避坑先看这一条",
+            intro_text="本地城市装修避坑先看这一条",
         ),
     )
 
@@ -80,7 +80,7 @@ def test_video_obfuscator_builds_auto_edit_command() -> None:
     assert command[command.index("-ss") + 1] == "0.40"
     assert command[command.index("-t") + 1] == "8.60"
     assert "scale=1080:1920" in filter_value
-    assert "徐州装修避坑先看这一条" in filter_value
+    assert "本地城市装修避坑先看这一条" in filter_value
     assert command[command.index("-c:a") + 1] == "aac"
 
 
@@ -133,7 +133,7 @@ def test_video_obfuscator_builds_timeline_action_filters(monkeypatch) -> None:
             {"start_sec": 2, "end_sec": 5, "action": "highlight_product", "content": "先看实际户型和主材"},
             {"start_sec": 5, "end_sec": 8, "action": "add_subtitle", "content": "先看工地和材料"},
             {"start_sec": 8, "end_sec": 10, "action": "add_price_hint", "content": "评论区留词发你报价"},
-            {"start_sec": 10, "end_sec": 11, "action": "add_location_badge", "content": "徐州铜山区"},
+            {"start_sec": 10, "end_sec": 11, "action": "add_location_badge", "content": "本地城市铜山区"},
             {"start_sec": 11, "end_sec": 12, "action": "add_cta", "content": "评论区留词领清单"},
         ],
     )
@@ -147,7 +147,7 @@ def test_video_obfuscator_builds_timeline_action_filters(monkeypatch) -> None:
     assert "先看实际户型和主材" in filter_value
     assert "先看工地和材料" in filter_value
     assert "评论区留词发你报价" in filter_value
-    assert "徐州铜山区" in filter_value
+    assert "本地城市铜山区" in filter_value
     assert "评论区留词领清单" in filter_value
     assert "boxcolor=0x2563eb@0.82" in filter_value
 
@@ -366,10 +366,10 @@ def test_fission_copilot_generates_three_stage_subtitle_script() -> None:
     copilot = FissionCopilot()
 
     lines = copilot.generate_subtitle_script(
-        "徐州装修",
+        "本地城市装修",
         {
             "scene": ["刚收房就担心装修超预算"],
-            "subject": ["徐州装修公司怎么选"],
+            "subject": ["本地城市装修公司怎么选"],
             "suffix": ["价格差在哪"],
             "advantage": ["先看真实工地和材料清单"],
             "call_to_action": ["评论区留小区名，我把避坑清单发你"],
@@ -386,21 +386,21 @@ def test_fission_copilot_generates_richer_director_script() -> None:
     copilot = FissionCopilot()
 
     batch = copilot.generate_director_script_batch(
-        "徐州装修",
+        "本地城市装修",
         {
             "scene": ["刚收房别急着签单"],
-            "subject": ["徐州装修公司怎么选"],
+            "subject": ["本地城市装修公司怎么选"],
             "suffix": ["选前先看"],
             "advantage": ["先看真实工地和材料清单"],
             "call_to_action": ["评论区留词，我把避坑清单发你"],
         },
-        city="徐州",
+        city="本地城市",
         zone_tag="铜山区",
         video_duration_hint=15,
         script_count=1,
     )
 
-    assert batch["city"] == "徐州"
+    assert batch["city"] == "本地城市"
     assert batch["zone_tag"] == "铜山区"
     assert len(batch["script_variants"]) == 1
     script = batch["script_variants"][0]
@@ -431,15 +431,15 @@ def test_director_prompt_includes_short_video_viral_formula() -> None:
     service = LLMService()
 
     messages = service._build_director_messages(
-        keyword="徐州装修",
+        keyword="本地城市装修",
         matrix={
             "scene": ["刚收房别急着签单"],
-            "subject": ["徐州装修公司怎么选"],
+            "subject": ["本地城市装修公司怎么选"],
             "suffix": ["选前先看"],
             "advantage": ["先看真实工地和材料清单"],
             "call_to_action": ["评论区留词，我把避坑清单发你"],
         },
-        city="徐州",
+        city="本地城市",
         zone_tag="铜山区",
         video_duration_hint=15,
         script_count=2,
@@ -450,3 +450,4 @@ def test_director_prompt_includes_short_video_viral_formula() -> None:
     assert "0-2 秒" in combined_prompt
     assert "爆点开头 -> 本地痛点 -> 可信证据 -> 行动入口" in combined_prompt
     assert "timeline_script 第一条必须是 add_text_card" in combined_prompt
+

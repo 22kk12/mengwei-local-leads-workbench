@@ -120,7 +120,7 @@ def resolve_node_binary() -> str:
 
 
 class Settings(BaseModel):
-    app_name: str = "梦未同城获客系统 API"
+    app_name: str = "梦未同城增长系统 API"
     app_version: str = "0.1.0"
     database_url: str = Field(
         default_factory=lambda: os.getenv(

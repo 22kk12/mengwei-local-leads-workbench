@@ -1,10 +1,10 @@
-# 梦未同城获客系统：完整架构与运维交付报告
+﻿# 梦未同城增长系统：完整架构与运维交付报告
 
 > 本报告基于 2026-05-11 本轮源码扫描生成，面向运维、项目经理和后续接手工程师。结论只覆盖当前仓库中已验证的代码状态。
 
 ## 1. 系统定位
 
-梦未同城获客系统是一个本地优先的桌面 SaaS 工作台，核心目标是让实体商家通过矩阵账号完成同城内容生产、视频裂变、POI 挂载、平台发布、账号养护、线索监控和 GEO 策略投喂。
+梦未同城增长系统是一个本地优先的桌面 SaaS 工作台，核心目标是让实体商家通过矩阵账号完成同城内容生产、视频裂变、POI 挂载、平台发布、账号养护、线索监控和 GEO 策略投喂。
 
 当前运行形态是：
 
@@ -25,7 +25,7 @@ Tauri 桌面壳
 
 Vue 前端工作台
   ├─ 登录与激活码校验
-  ├─ 同城获客中心：裂变、商机监控
+  ├─ 同城增长中心：裂变、商机监控
   ├─ GEO 策略库：账号级 GEO 档案与模拟
   ├─ 矩阵资产管理：账号、授权、养号
   └─ 系统调度配置：POI、任务队列、运行健康
@@ -39,7 +39,7 @@ FastAPI 后端
   ├─ Publisher：抖音、视频号网页版、小红书 Playwright 发布器
   ├─ LLMService：拓词、文案、导演脚本、人设脚本、GEO 模拟
   ├─ POIService：高德/代理 POI 抓取、降维清洗、区域部署
-  └─ VideoEngine：FFmpeg/HyperFrames 视频混淆与批量变体
+  └─ VideoEngine：FFmpeg/HyperFrames 视频混淆与多条变体
 
 SQLite 数据层
   ├─ Master DB：license、管理后台、首次数据
@@ -179,7 +179,7 @@ SQLite 数据层
 | 账号环境 | `/api/accounts/{id}/login_hijack`、`launch_environment`、`refresh_status` | `login_hijack_account()`、`launch_account_environment()`、`refresh_account_status()` |
 | 养号 | `/api/v1/warmup/start`、`/api/accounts/warmup/status` | `start_warmup_plan()`、`get_account_warmup_status()` |
 | 社交账号 CRUD | `/api/v1/social-accounts` | `list_social_accounts()`、`create_social_account()`、`patch_social_account()` |
-| 任务批量创建 | `/api/tasks/create_batch`、`/api/v1/tasks/create_batch` | `create_task_batch()` |
+| 任务多条创建 | `/api/tasks/create_batch`、`/api/v1/tasks/create_batch` | `create_task_batch()` |
 | 人工确认恢复 | `/api/v1/tasks/{task_id}/resume` | `resume_waiting_manual_task()` |
 | 本地任务 CRUD | `/api/v1/local-tasks` | `list_local_tasks()`、`patch_local_task()`、`remove_local_tasks()` |
 | 视频处理 | `/api/video/obfuscate`、`/api/video/upload-local` | `obfuscate_video()`、`upload_local_video()` |
@@ -312,7 +312,7 @@ SQLite 数据层
 文件：[backend/app/services/video_engine.py](../backend/app/services/video_engine.py)
 
 - `VideoObfuscator.process_video()`：单视频混淆。
-- `process_batch()`：批量变体。
+- `process_batch()`：多条变体。
 - `build_command()`：生成 FFmpeg 命令。
 - `_build_auto_edit_plan()`：自动裁剪、变速、缩放、字幕等计划。
 - `_probe_video_meta()`：读取视频时长/尺寸/FPS。
@@ -331,7 +331,7 @@ HyperFrames：[backend/app/services/hyperframes_renderer.py](../backend/app/serv
 - `stream_generate_copy()`：AI 拓词/文案流式输出。
 - `generate_fission_matrix()`：裂变维度矩阵。
 - `generate_subtitle_script()`：字幕脚本。
-- `generate_director_script_batch()`：导演脚本批量变体。
+- `generate_director_script_batch()`：导演脚本多条变体。
 - `generate_persona_director_script_batch()`：按账号人设生成脚本，使用 `industry_type`、`target_audience`、`store_features`。
 - `simulate_geo_reply()`：GEO 检出率模拟。
 - `_parse_*()`：解析模型返回 JSON，保证输出结构化。
@@ -471,7 +471,7 @@ HyperFrames：[backend/app/services/hyperframes_renderer.py](../backend/app/serv
 
 菜单：[frontend/src/layout/MainLayout.vue](../frontend/src/layout/MainLayout.vue)
 
-- 同城获客中心：裂变工作台、商机监控。
+- 同城增长中心：裂变工作台、商机监控。
 - GEO 策略库：GEO 优化引擎。
 - 矩阵资产管理：账号管理、养号。
 - 系统与调度配置：POI、任务队列。
@@ -563,8 +563,8 @@ cd backend
 | 高 | 租户上下文依赖 active license 文件 | 多客户切换可能串库 | 前端统一传 `X-License-Id` |
 | 高 | 视频号人工确认无人处理 | 队列积压 `waiting_manual_action` | 运维值守或设置超时告警 |
 | 高 | 平台风控/验证码 | 单账号任务中断 | 降并发、养号冷却、失败隔离 |
-| 中 | SQLite 写并发有限 | 大批量任务可能锁库 | 单机控制并发，后续迁 PostgreSQL |
-| 中 | LLM 成本 | GEO 模拟/脚本批量消耗 token | 限流、VIP 权限、缓存 |
+| 中 | SQLite 写并发有限 | 大量任务可能锁库 | 单机控制并发，后续迁 PostgreSQL |
+| 中 | LLM 成本 | GEO 模拟/脚本多条消耗 token | 限流、VIP 权限、缓存 |
 | 中 | 小红书口径不一致 | 交付预期偏差 | 产品/销售/源码同步定义 |
 | 中 | FFmpeg/Node 环境缺失 | 视频生成失败 | 安装包内置或启动前检测 |
 | 低 | 前端日志量过大 | 页面卡顿 | 保持最大行数与虚拟滚动 |
@@ -598,3 +598,4 @@ cd backend
 - 不适合直接作为云端多租户高并发 SaaS 上线。
 - 平台发布成功率高度依赖真实账号质量、浏览器 profile、平台 DOM、验证码风控。
 - 运维必须把“任务失败率、人工挂起量、账号授权状态、POI 命中质量”作为核心值班指标。
+

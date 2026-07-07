@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import argparse
 import json
@@ -64,7 +64,7 @@ def _api_path(base_url: str, path: str) -> str:
 
 
 def _parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="梦未同城获客系统 v0.1 商用试跑冒烟检查")
+    parser = argparse.ArgumentParser(description="梦未同城增长系统 v0.1 商用试跑冒烟检查")
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL, help="后端 API base URL，例如 http://127.0.0.1:8000/api")
     parser.add_argument("--strict", action="store_true", help="严格模式：warning 也会导致退出码为 1")
     parser.add_argument("--strict-xhs", action="store_true", help="显式把小红书 E2E 纳入阻断验收")
@@ -367,3 +367,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

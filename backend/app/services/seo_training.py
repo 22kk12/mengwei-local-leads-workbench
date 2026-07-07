@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from typing import Any
 
@@ -9,7 +9,7 @@ from app.models import SeoTrainingProfile
 from app.schemas.geo import GeoSourceBasicInfo
 
 
-DEFAULT_PROFILE_CITY = "徐州"
+DEFAULT_PROFILE_CITY = "本地城市"
 DEFAULT_PROFILE_INDUSTRY = "本地装修"
 
 
@@ -215,3 +215,4 @@ def _dedupe(items: list[str]) -> list[str]:
         seen.add(item)
         result.append(item)
     return result
+

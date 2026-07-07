@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import asyncio
 
@@ -266,7 +266,7 @@ def test_system_commercial_readiness_excludes_risk_and_cooldown_accounts(client)
             "platform": "douyin",
             "account_uid": "risk-001",
             "display_name": "风险号",
-            "target_city": "徐州",
+            "target_city": "本地城市",
             "area_keyword": "云龙区",
             "auth_status": "connected",
             "persona_config": {"account_level": "risk_account"},
@@ -278,7 +278,7 @@ def test_system_commercial_readiness_excludes_risk_and_cooldown_accounts(client)
             "platform": "douyin",
             "account_uid": "cooldown-001",
             "display_name": "冷却号",
-            "target_city": "徐州",
+            "target_city": "本地城市",
             "area_keyword": "云龙区",
             "auth_status": "connected",
             "persona_config": {
@@ -314,14 +314,14 @@ def test_system_commercial_readiness_counts_one_km_deployable_poi_pool(client) -
         db.add_all(
             [
                 LocalPOIAsset(
-                    city="徐州",
+                    city="本地城市",
                     zone_tag="云龙区",
                     poi_id="poi-missing-1",
                     name="无坐标地标A",
                     location="",
                 ),
                 LocalPOIAsset(
-                    city="徐州",
+                    city="本地城市",
                     zone_tag="云龙区",
                     poi_id="poi-missing-2",
                     name="无坐标地标B",
@@ -343,7 +343,7 @@ def test_system_commercial_readiness_counts_one_km_deployable_poi_pool(client) -
     with session_factory() as db:
         db.add(
             LocalPOIAsset(
-                city="徐州",
+                city="本地城市",
                 zone_tag="泉山区",
                 poi_id="poi-valid-1",
                 name="可投放地标",
@@ -374,7 +374,7 @@ def test_system_diagnostics_export_contains_safe_runtime_summary(client) -> None
             "platform": "douyin",
             "account_uid": "diagnostic-001",
             "display_name": "诊断账号",
-            "target_city": "徐州",
+            "target_city": "本地城市",
             "area_keyword": "云龙区",
             "auth_status": "connected",
             "persona_config": {"account_level": "main_account"},
@@ -635,3 +635,4 @@ def _build_fake_service(instances: list[FakeManagedService]) -> FakeManagedServi
 
 def _resolve_client_session_factory(client):
     return client.app.state.testing_session_factory
+

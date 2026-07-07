@@ -165,7 +165,7 @@ const messages = ref<ChatMessage[]>([
 
 const shortcuts = computed<ShortcutAction[]>(() => [
   { label: "下一步干嘛", prompt: `我现在处于${currentStep.value.title}，下一步该怎么做？`, icon: Monitor },
-  { label: "帮我拓词", prompt: "帮我围绕当前主营业务生成一批适合同城获客的长尾词。", icon: MagicStick },
+  { label: "帮我拓词", prompt: "帮我围绕当前主营业务生成一批适合同城增长的长尾词。", icon: MagicStick },
   { label: "分析今日线索", prompt: "帮我分析今天新增线索的质量，并告诉我先联系谁。", icon: DataAnalysis },
 ]);
 

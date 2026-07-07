@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="flex h-full min-h-0 overflow-hidden bg-gray-50">
     <aside class="w-64 shrink-0 border-r border-gray-200 bg-white">
       <div class="px-6 py-6">
@@ -206,9 +206,9 @@ const versionPolicy = ref<ClientVersionPolicy | null>(null);
 const versionCheckError = ref("");
 
 const t = {
-  appTitle: "\u540c\u57ce\u83b7\u5ba2\u5de5\u4f5c\u53f0",
+  appTitle: "\u540c\u57ce\u589e\u957f\u5de5\u4f5c\u53f0",
   appSubtitle: "\u672c\u5730\u8fd0\u884c\u7684\u540c\u57ce\u77e9\u9635\u63a7\u5236\u53f0",
-  growth: "\u540c\u57ce\u83b7\u5ba2\u4e2d\u5fc3",
+  growth: "\u540c\u57ce\u589e\u957f\u4e2d\u5fc3",
   seoWorkspace: "SEO \u4e0e\u88c2\u53d8\u5de5\u4f5c\u53f0",
   seoTraining: "SEO\u89d2\u8272\u8bad\u7ec3\u5e93",
   leads: "\u77e9\u9635\u5ba2\u670d\u4e0e\u5546\u673a\u76d1\u63a7",
@@ -351,3 +351,4 @@ onMounted(async () => {
   }
 });
 </script>
+

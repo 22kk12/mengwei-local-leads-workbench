@@ -257,7 +257,7 @@ def _base_result(mode: str, cleaned: str, context: dict[str, Any] | None) -> Con
         _error(result, "missing_text", "待检查内容为空。", 100)
         return result
     if len(cleaned) < 24:
-        _error(result, "content_too_short", "内容太短，无法支撑真实获客表达。", 24)
+        _error(result, "content_too_short", "内容太短，无法支撑真实商机表达。", 24)
     if len(cleaned) > 1200:
         _warn(result, "content_too_long", "内容偏长，建议压缩到客户一眼能看懂。", 8)
 

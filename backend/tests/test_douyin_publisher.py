@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import asyncio
 from pathlib import Path
@@ -341,13 +341,13 @@ def test_douyin_compose_full_text_dedupes_tags_already_in_copy() -> None:
     publisher = DouyinPlaywrightPublisher(build_account_stub())
     task = build_task_stub(
         "unused.mp4",
-        local_tags="#徐州装修 #铜山区装修 #装修避坑 #实体店装修 #装修报价",
+        local_tags="#本地城市装修 #铜山区装修 #装修避坑 #实体店装修 #装修报价",
     )
-    task.fission_text = "怕在徐州装修踩坑？先看真实案例。#徐州装修 #铜山区装修 #装修避坑"
+    task.fission_text = "怕在本地城市装修踩坑？先看真实案例。#本地城市装修 #铜山区装修 #装修避坑"
 
     text = publisher._compose_full_text(task)
 
-    assert text == "怕在徐州装修踩坑？先看真实案例。#徐州装修 #铜山区装修 #装修避坑\n#实体店装修 #装修报价"
+    assert text == "怕在本地城市装修踩坑？先看真实案例。#本地城市装修 #铜山区装修 #装修避坑\n#实体店装修 #装修报价"
 
 
 def test_douyin_publish_sets_private_visibility_when_requested(workspace_tmp_path, monkeypatch) -> None:
@@ -513,3 +513,4 @@ def test_douyin_publish_raises_auth_error_when_healthcheck_fails(monkeypatch, wo
 
     with pytest.raises(AuthError):
         asyncio.run(publisher.publish(build_task_stub(str(video_file))))
+

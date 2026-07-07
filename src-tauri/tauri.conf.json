@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "梦未获客工作台",
+  "productName": "梦未同城增长工作台",
   "version": "0.1.0",
   "identifier": "com.mengwei.localmatrix.workbench",
   "build": {
@@ -14,7 +14,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "梦未获客工作台",
+        "title": "梦未同城增长工作台",
         "center": true,
         "width": 1280,
         "height": 800,
@@ -34,7 +34,7 @@
     "targets": "all",
     "category": "Business",
     "shortDescription": "本地化 RPA 内容分发与 SEO 优化引擎",
-    "longDescription": "梦未获客工作台是面向本地实体商业的私有化桌面客户端。",
+    "longDescription": "梦未同城增长工作台是面向本地实体商业的私有化桌面客户端。",
     "windows": {
       "wix": {
         "language": "zh-CN"

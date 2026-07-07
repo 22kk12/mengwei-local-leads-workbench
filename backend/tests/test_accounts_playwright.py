@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import asyncio
 
@@ -631,7 +631,7 @@ def test_start_account_warmup_v1_alias_accepts_advanced_plan(client, monkeypatch
             "watch_seconds_min": 10,
             "watch_seconds_max": 60,
             "auto_append_zone": True,
-            "search_keywords": ["徐州探店"],
+            "search_keywords": ["本地城市探店"],
             "like_rate": 30,
             "comment_rate": 5,
             "follow_rate": 1,
@@ -643,7 +643,7 @@ def test_start_account_warmup_v1_alias_accepts_advanced_plan(client, monkeypatch
     assert captured["account_ids"] == [account["id"]]
     assert captured["config"].max_concurrent == 2
     assert captured["config"].auto_append_zone is True
-    assert captured["config"].search_keywords == ["徐州探店"]
+    assert captured["config"].search_keywords == ["本地城市探店"]
 
 
 def test_start_account_warmup_clamps_oversized_concurrency(client, monkeypatch) -> None:
@@ -862,3 +862,4 @@ def test_launch_account_environment_rejects_risk_account(client) -> None:
 
     assert response.status_code == 409
     assert "risk_account" in response.json()["detail"]
+

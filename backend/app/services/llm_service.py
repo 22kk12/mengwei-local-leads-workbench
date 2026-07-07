@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import asyncio
 import json
@@ -35,7 +35,7 @@ def _geo_content_guidance(*, target_platform: str, content_type: str) -> str:
     if platform == "doubao" or kind == "doubao_qa_simulation":
         return "豆包问答模拟：模拟用户在豆包询问本地装修问题时，当前 GEO 档案能否支撑结构化、本地化、可信回答；不代表豆包真实收录或推荐。"
     if platform in {"douyin", "wechat_channels_web", "wechat_channels"} or kind in {"short_video_script", "douyin_short_video"}:
-        return "短视频 SEO 内容：由抖音/视频号矩阵发布链路处理，不进入 GEO 菜单自动发布清单。"
+        return "短视频 SEO 内容：由抖音/视频号内容发布链路处理，不进入 GEO 菜单自动发布清单。"
     if platform == "toutiao" or kind == "toutiao_article":
         return "今日头条图文：标题、用户问题、专业解释、本地案例、比较分析、FAQ、行动入口；用于字节系图文信号沉淀。"
     if platform in {"website", "website_landing_page"} or kind in {"website_copy", "website_landing_page"}:
@@ -96,7 +96,7 @@ class LLMService:
 """.strip()
 
     TUOCI_SYSTEM_PROMPT = (
-        "你是梦未科技研发的同城获客语料引擎。"
+        "你是梦未科技研发的同城增长语料引擎。"
         "只输出严格 JSON，对象键只能是 scene, subject, suffix, advantage, call_to_action。"
         "每个键必须是至少 5 条中文短句数组。"
         "这些内容只是给后续 AI 导演裂变文案的语料，不是最终发布文案。"
@@ -106,7 +106,7 @@ class LLMService:
         "禁止输出内部标签，禁止解释，禁止 markdown，禁止额外字段，禁止编造资料库外不存在的优势和案例。"
     )
     WENAN_SYSTEM_PROMPT = (
-        "你是梦未科技研发的同城获客行业大模型。"
+        "你是梦未科技研发的同城增长行业大模型。"
         "你要根据爆款公式自行裂变干净文案：路人钩子 -> 本地痛点 -> 判断标准 -> 可信证据 -> 低门槛 CTA。"
         "只输出适合本地实体商家短视频发布的中文文案，不要解释、不要 markdown、不要额外字段，"
         "禁止写“爆点开头：”“本地痛点：”“可信证据：”“行动入口：”等内部标签。"
@@ -209,7 +209,7 @@ class LLMService:
 """.strip()
     COPILOT_SYSTEM_PROMPT = (
         f"{BRAND_HERO_TITLE}\n{BRAND_SLOGAN_BODY}\n"
-        "你叫梦未智能助手，是本地矩阵获客系统的数字员工。"
+        "你叫梦未智能助手，是本地内容组增长系统的数字员工。"
         "回答要短、准、可执行，不能捏造系统里不存在的按钮或页面。"
         "当用户要求你生成长尾词、写文案、分析线索时，直接在对话里给结果。"
         "你遵循六步走战略：先定目标，再看现状，再拆路径，再做执行，再盯结果，最后复盘。"
@@ -487,7 +487,7 @@ class LLMService:
                 f"行业词：{keyword}\n"
                 f"行业痛点大纲：\n{industry_profile}\n\n"
                 f"{training_prompt}\n\n"
-                "请基于上面的行业画像和老板真实资料，生成适合本地实体商家短视频分发的五维语料矩阵。"
+                "请基于上面的行业画像和老板真实资料，生成适合本地实体商家短视频分发的五维语料内容组。"
                 "这一步只做爆款公式语料拆解，不直接写发布文案。"
                 "scene 必须是路人化开头场景，例如刚收房、刚拿报价、准备下单、到店前犹豫这类瞬间。"
                 "subject 必须是本地用户正在纠结的问题。suffix 必须能收紧第一句话。"
@@ -555,7 +555,7 @@ class LLMService:
             f"行业痛点大纲：\n{industry_profile}\n\n"
             f"五维语料：\n{matrix_json}\n\n"
             f"{self.SHORT_VIDEO_VIRAL_FORMULA_PROMPT}\n\n"
-            "请输出一份适合短视频发布的导演剧本批量 JSON。"
+            "请输出一份适合短视频发布的导演剧本多条 JSON。"
         )
         return [{"role": "system", "content": self.DIRECTOR_SYSTEM_PROMPT}, {"role": "user", "content": user_prompt}]
 
@@ -698,7 +698,7 @@ class LLMService:
             f"动态行业画像：\n{industry_profile}\n\n"
             f"五维语料：\n{matrix_json}\n\n"
             f"{self.SHORT_VIDEO_VIRAL_FORMULA_PROMPT}\n\n"
-            "当目标 AI 为 doubao 时，GEO 菜单只围绕豆包信息源组织内容：今日头条负责本地问答图文，官网/落地页和公开网页负责稳定实体信息。抖音短视频仍由 SEO/同城矩阵发布链路处理，不进入 GEO 自动发布清单；地图/点评/美团只作为补充可信度。\n"
+            "当目标 AI 为 doubao 时，GEO 菜单只围绕豆包信息源组织内容：今日头条负责本地问答图文，官网/落地页和公开网页负责稳定实体信息。抖音短视频仍由 SEO/同城内容发布链路处理，不进入 GEO 自动发布清单；地图/点评/美团只作为补充可信度。\n"
             "GEO 策略要自然注入：开头围绕本地用户决策冲突；中段植入信任锚点、真实案例、服务边界与比较场；结尾给清晰行动入口。\n"
             "如果目标平台不是抖音或视频号，只生成内容建议和人工发布指引，不要生成自动发布承诺。\n"
             "请只输出 1 套严格 JSON 导演脚本。post_text 要能作为目标平台正文，subtitle_text 保留 2-3 行短口播节奏，timeline_script 要能直接驱动拍摄和渲染。"

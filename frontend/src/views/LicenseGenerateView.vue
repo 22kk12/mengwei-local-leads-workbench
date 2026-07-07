@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="space-y-6">
     <el-card shadow="never" class="!border-gray-200">
       <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -13,7 +13,7 @@
     <el-card shadow="never" class="!border-gray-200">
       <el-form label-position="top" class="grid gap-4 lg:grid-cols-2 xl:grid-cols-4">
         <el-form-item label="客户名称" class="!mb-0">
-          <el-input v-model="form.customerName" placeholder="例如：徐州旗舰店客户" />
+          <el-input v-model="form.customerName" placeholder="例如：本地城市旗舰店客户" />
         </el-form-item>
         <el-form-item label="授权角色" class="!mb-0">
           <el-select v-model="form.role">
@@ -176,3 +176,4 @@ function openLicenseList(): void {
   void router.push("/licenses");
 }
 </script>
+

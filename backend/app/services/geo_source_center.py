@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import hashlib
 import re
@@ -65,7 +65,7 @@ DOUBAO_SOURCE_PLATFORM_TEMPLATES: tuple[GeoPlatformTemplate, ...] = (
         auto_publish_supported=False,
         account_url_label="知乎主页链接",
         upload_fields=[
-            GeoPlatformTemplateField(key="question", label="问题标题", required=True, placeholder="例如：徐州装修公司怎么选？"),
+            GeoPlatformTemplateField(key="question", label="问题标题", required=True, placeholder="例如：本地城市装修公司怎么选？"),
             GeoPlatformTemplateField(key="answer", label="回答正文", required=True, input_type="textarea", placeholder="基于真实门店资料、案例、服务边界和联系方式回答"),
             GeoPlatformTemplateField(key="keywords", label="关键词", required=True, placeholder="城市、行业、服务、痛点，用逗号分隔"),
             GeoPlatformTemplateField(key="evidence", label="真实证据", input_type="textarea", placeholder="案例、地址、服务流程、报价边界"),
@@ -82,7 +82,7 @@ DOUBAO_SOURCE_PLATFORM_TEMPLATES: tuple[GeoPlatformTemplate, ...] = (
         auto_publish_supported=False,
         account_url_label="头条号主页链接",
         upload_fields=[
-            GeoPlatformTemplateField(key="title", label="文章标题", required=True, placeholder="例如：徐州装修预算怎么判断？"),
+            GeoPlatformTemplateField(key="title", label="文章标题", required=True, placeholder="例如：本地城市装修预算怎么判断？"),
             GeoPlatformTemplateField(key="body", label="正文内容", required=True, input_type="textarea"),
             GeoPlatformTemplateField(key="keywords", label="关键词", required=True, placeholder="城市、行业、服务、痛点，用逗号分隔"),
             GeoPlatformTemplateField(key="cover_image", label="封面/配图", placeholder="本地图片路径或素材说明"),
@@ -99,7 +99,7 @@ DOUBAO_SOURCE_PLATFORM_TEMPLATES: tuple[GeoPlatformTemplate, ...] = (
         auto_publish_supported=False,
         account_url_label="百家号主页链接",
         upload_fields=[
-            GeoPlatformTemplateField(key="title", label="文章标题", required=True, placeholder="例如：徐州装修公司避坑指南"),
+            GeoPlatformTemplateField(key="title", label="文章标题", required=True, placeholder="例如：本地城市装修公司避坑指南"),
             GeoPlatformTemplateField(key="body", label="正文内容", required=True, input_type="textarea"),
             GeoPlatformTemplateField(key="keywords", label="关键词", required=True, placeholder="城市、行业、服务、痛点，用逗号分隔"),
             GeoPlatformTemplateField(key="cover_image", label="封面/配图", placeholder="本地图片路径或素材说明"),
@@ -426,3 +426,4 @@ def _slugify(value: str) -> str:
     normalized = re.sub(r"\s+", "-", value.strip().lower())
     normalized = re.sub(r"[^0-9a-zA-Z\u4e00-\u9fff-]+", "", normalized)
     return normalized.strip("-")[:80] or "article"
+

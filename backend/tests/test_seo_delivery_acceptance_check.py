@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import importlib.util
 from pathlib import Path
@@ -62,7 +62,7 @@ def test_seo_delivery_acceptance_builds_channels_xhs_preview_payload(workspace_t
         accounts=accounts,
         platforms=platforms,
         video_path=video_path,
-        city="徐州",
+        city="本地城市",
         zone_tag="云龙区",
         poi_name="万达广场",
         auto_click_channels=True,
@@ -89,9 +89,9 @@ def test_seo_delivery_acceptance_checks_matrix_script_video_and_task_creation(wo
         if path == "/v1/fission/assist":
             assert method == "POST"
             return {
-                "keyword": "徐州装修",
+                "keyword": "本地城市装修",
                 "scene": ["刚拿房怕踩坑"],
-                "subject": ["徐州装修公司怎么选"],
+                "subject": ["本地城市装修公司怎么选"],
                 "suffix": ["预算怎么看"],
                 "advantage": ["实体店能看样"],
                 "call_to_action": ["评论区留词领清单"],
@@ -100,14 +100,14 @@ def test_seo_delivery_acceptance_checks_matrix_script_video_and_task_creation(wo
             assert body is not None
             assert body["account_ids"] == [11, 12]
             return {
-                "keyword": "徐州装修",
-                "city": "徐州",
+                "keyword": "本地城市装修",
+                "city": "本地城市",
                 "zone_tag": "云龙区",
                 "script_variants": [
                     {
                         "variant_id": "variant_01",
-                        "post_text": "徐州云龙区装修先看工地，再看报价。",
-                        "seo_tags": ["徐州装修", "云龙区装修"],
+                        "post_text": "本地城市云龙区装修先看工地，再看报价。",
+                        "seo_tags": ["本地城市装修", "云龙区装修"],
                         "subtitle_text": "先看工地\n再看报价",
                         "timeline_script": [{"start_sec": 0, "end_sec": 2, "action": "add_text_card", "content": "先看工地"}],
                     }
@@ -141,13 +141,13 @@ def test_seo_delivery_acceptance_checks_matrix_script_video_and_task_creation(wo
     }
     platforms = ("wechat_channels_web", "xiaohongshu")
 
-    matrix = acceptance_check._check_fission_assist_contract("http://testserver/api", keyword="徐州装修", findings=findings)
+    matrix = acceptance_check._check_fission_assist_contract("http://testserver/api", keyword="本地城市装修", findings=findings)
     script = acceptance_check._check_director_script_contract(
         "http://testserver/api",
-        keyword="徐州装修",
+        keyword="本地城市装修",
         matrix=matrix,
         accounts=accounts,
-        city="徐州",
+        city="本地城市",
         zone_tag="云龙区",
         findings=findings,
     )
@@ -162,7 +162,7 @@ def test_seo_delivery_acceptance_checks_matrix_script_video_and_task_creation(wo
         accounts=accounts,
         platforms=platforms,
         video_path=output_video,
-        city="徐州",
+        city="本地城市",
         zone_tag="云龙区",
         poi_name="万达广场",
         post_text=str(script["post_text"]),
@@ -173,7 +173,7 @@ def test_seo_delivery_acceptance_checks_matrix_script_video_and_task_creation(wo
     task_ids = acceptance_check._create_delivery_tasks(
         "http://testserver/api",
         task_items=task_items,
-        city="徐州",
+        city="本地城市",
         zone_tag="云龙区",
         poi_name="万达广场",
         findings=findings,
@@ -185,8 +185,8 @@ def test_seo_delivery_acceptance_checks_matrix_script_video_and_task_creation(wo
     assert task_ids == [101, 102]
     created_items = created_bodies[0]["task_items"]
     assert [item["target_platform"] for item in created_items] == ["wechat_channels_web", "xiaohongshu"]
-    assert {item["fission_text"] for item in created_items} == {"徐州云龙区装修先看工地，再看报价。"}
-    assert {item["local_tags"] for item in created_items} == {"#徐州装修 #云龙区装修"}
+    assert {item["fission_text"] for item in created_items} == {"本地城市云龙区装修先看工地，再看报价。"}
+    assert {item["local_tags"] for item in created_items} == {"#本地城市装修 #云龙区装修"}
     assert any("SEO matrix created pending delivery tasks" in item.message for item in findings)
     assert any("Created SEO delivery tasks passed publish-check" in item.message for item in findings)
     assert any("Scheduler started" in item.message for item in findings)
@@ -264,3 +264,4 @@ def test_seo_delivery_acceptance_rejects_experimental_delivery_platform(monkeypa
         assert "experimental" in str(exc)
     else:
         raise AssertionError("Expected experimental platform to block delivery acceptance")
+

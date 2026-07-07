@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import time
 
@@ -29,10 +29,10 @@ def test_business_poi_assets_marks_one_km_deployable_pool(client, monkeypatch) -
 
     monkeypatch.setattr(business_route_module.amap_poi_service, "fetch_pois", fake_fetch_pois)
 
-    fetch_response = client.post("/api/v1/business/poi/fetch", json={"city": "徐州", "area_keyword": "云龙区"})
+    fetch_response = client.post("/api/v1/business/poi/fetch", json={"city": "本地城市", "area_keyword": "云龙区"})
     assert fetch_response.status_code == 200
 
-    assets_response = client.get("/api/v1/business/poi/assets?city=徐州&zone_tag=云龙区")
+    assets_response = client.get("/api/v1/business/poi/assets?city=本地城市&zone_tag=云龙区")
     assert assets_response.status_code == 200
     payload = assets_response.json()
 
@@ -338,17 +338,17 @@ def test_business_poi_assets_lists_zone_options_and_items(client, monkeypatch) -
     fetch_response = client.post(
         "/api/v1/business/poi/fetch",
         json={
-            "city": "徐州",
+            "city": "本地城市",
             "area_keyword": "铜山区",
         },
     )
     assert fetch_response.status_code == 200
 
-    assets_response = client.get("/api/v1/business/poi/assets?city=徐州&zone_tag=铜山区")
+    assets_response = client.get("/api/v1/business/poi/assets?city=本地城市&zone_tag=铜山区")
     assert assets_response.status_code == 200
     payload = assets_response.json()
     assert payload["count"] == 2
-    assert payload["selected_city"] == "徐州"
+    assert payload["selected_city"] == "本地城市"
     assert payload["selected_zone_tag"] == "铜山区"
     assert payload["zone_options"][0]["zone_tag"] == "铜山区"
     assert {item["name"] for item in payload["poi_list"]} == {"铜山万达", "铜山吾悦"}
@@ -380,7 +380,7 @@ def test_business_poi_fetch_collapses_same_prefix_parent_pois(client, monkeypatc
 
     monkeypatch.setattr(business_route_module.amap_poi_service, "fetch_pois", fake_fetch_pois)
 
-    response = client.post("/api/v1/business/poi/fetch", json={"city": "徐州", "area_keyword": "云龙区"})
+    response = client.post("/api/v1/business/poi/fetch", json={"city": "本地城市", "area_keyword": "云龙区"})
 
     assert response.status_code == 200
     payload = response.json()
@@ -390,7 +390,7 @@ def test_business_poi_fetch_collapses_same_prefix_parent_pois(client, monkeypatc
     assert payload["prefix_dedupe_count"] >= 5
     assert payload["all_poi_list"][0]["name"] == "中骏云景台"
 
-    assets_response = client.get("/api/v1/business/poi/assets?city=徐州&zone_tag=云龙区")
+    assets_response = client.get("/api/v1/business/poi/assets?city=本地城市&zone_tag=云龙区")
     assert assets_response.status_code == 200
     assert assets_response.json()["poi_list"][0]["name"] == "中骏云景台"
 
@@ -425,23 +425,23 @@ def test_business_poi_assets_delete_single_and_zone(client, monkeypatch) -> None
 
     monkeypatch.setattr(business_route_module.amap_poi_service, "fetch_pois", fake_fetch_pois)
 
-    first_fetch = client.post("/api/v1/business/poi/fetch", json={"city": "徐州", "area_keyword": "云龙区"})
+    first_fetch = client.post("/api/v1/business/poi/fetch", json={"city": "本地城市", "area_keyword": "云龙区"})
     assert first_fetch.status_code == 200
-    assets = client.get("/api/v1/business/poi/assets?city=徐州&zone_tag=云龙区").json()["poi_list"]
+    assets = client.get("/api/v1/business/poi/assets?city=本地城市&zone_tag=云龙区").json()["poi_list"]
     assert len(assets) == 2
 
     delete_response = client.delete(f"/api/v1/business/poi/{assets[0]['id']}")
     assert delete_response.status_code == 204
-    after_single_delete = client.get("/api/v1/business/poi/assets?city=徐州&zone_tag=云龙区").json()
+    after_single_delete = client.get("/api/v1/business/poi/assets?city=本地城市&zone_tag=云龙区").json()
     assert after_single_delete["count"] == 1
 
-    second_fetch = client.post("/api/v1/business/poi/fetch", json={"city": "徐州", "area_keyword": "云龙区"})
+    second_fetch = client.post("/api/v1/business/poi/fetch", json={"city": "本地城市", "area_keyword": "云龙区"})
     assert second_fetch.status_code == 200
-    bulk_response = client.delete("/api/v1/business/poi/assets?city=徐州&zone_tag=云龙区")
+    bulk_response = client.delete("/api/v1/business/poi/assets?city=本地城市&zone_tag=云龙区")
     assert bulk_response.status_code == 200
     assert bulk_response.json()["deleted_count"] == 3
 
-    after_bulk_delete = client.get("/api/v1/business/poi/assets?city=徐州&zone_tag=云龙区").json()
+    after_bulk_delete = client.get("/api/v1/business/poi/assets?city=本地城市&zone_tag=云龙区").json()
     assert after_bulk_delete["count"] == 0
 
 
@@ -471,7 +471,7 @@ def test_business_poi_fetch_stores_only_spacing_safe_pois(client, monkeypatch) -
 
     response = client.post(
         "/api/v1/business/poi/fetch",
-        json={"city": "徐州", "area_keyword": "云龙区", "scan_rounds": 3},
+        json={"city": "本地城市", "area_keyword": "云龙区", "scan_rounds": 3},
     )
 
     assert response.status_code == 200
@@ -483,7 +483,7 @@ def test_business_poi_fetch_stores_only_spacing_safe_pois(client, monkeypatch) -
     assert payload["fetch_rounds"] == 3
     assert {item["name"] for item in payload["all_poi_list"]} == {"A小区", "B小区", "C广场"}
 
-    assets_payload = client.get("/api/v1/business/poi/assets?city=徐州&zone_tag=云龙区").json()
+    assets_payload = client.get("/api/v1/business/poi/assets?city=本地城市&zone_tag=云龙区").json()
     assert assets_payload["count"] == 3
     assert assets_payload["deployable_count"] == 2
     assert {item["name"] for item in assets_payload["poi_list"]} == {"A小区", "B小区", "C广场"}
@@ -517,7 +517,7 @@ def test_business_poi_fetch_accepts_more_scan_rounds(client, monkeypatch) -> Non
 
     response = client.post(
         "/api/v1/business/poi/fetch",
-        json={"city": "徐州", "area_keyword": "云龙区", "scan_rounds": 25},
+        json={"city": "本地城市", "area_keyword": "云龙区", "scan_rounds": 25},
     )
 
     assert response.status_code == 200
@@ -557,8 +557,8 @@ def test_business_poi_fetch_second_round_accumulates_only_far_new_pois(client, m
 
     monkeypatch.setattr(business_route_module.amap_poi_service, "fetch_pois", fake_fetch_pois)
 
-    first_response = client.post("/api/v1/business/poi/fetch", json={"city": "徐州", "area_keyword": "云龙区"})
-    second_response = client.post("/api/v1/business/poi/fetch", json={"city": "徐州", "area_keyword": "云龙区"})
+    first_response = client.post("/api/v1/business/poi/fetch", json={"city": "本地城市", "area_keyword": "云龙区"})
+    second_response = client.post("/api/v1/business/poi/fetch", json={"city": "本地城市", "area_keyword": "云龙区"})
 
     assert first_response.status_code == 200
     assert second_response.status_code == 200
@@ -573,7 +573,7 @@ def test_business_poi_fetch_second_round_accumulates_only_far_new_pois(client, m
     assert second_payload["zone_deployable_count"] == 4
     assert second_payload["cluster_count"] >= 1
 
-    assets_payload = client.get("/api/v1/business/poi/assets?city=徐州&zone_tag=云龙区").json()
+    assets_payload = client.get("/api/v1/business/poi/assets?city=本地城市&zone_tag=云龙区").json()
     assert assets_payload["count"] == 5
     assert assets_payload["deployable_count"] == 4
     assert assets_payload["completed_batches"] == 2
@@ -615,7 +615,7 @@ def test_business_poi_fetch_job_runs_in_background(client, monkeypatch) -> None:
 
     create_response = client.post(
         "/api/v1/business/poi/fetch-jobs",
-        json={"city": "徐州", "area_keyword": "云龙区", "scan_rounds": 2},
+        json={"city": "本地城市", "area_keyword": "云龙区", "scan_rounds": 2},
     )
     assert create_response.status_code == 202
     job_id = create_response.json()["job_id"]
@@ -632,6 +632,7 @@ def test_business_poi_fetch_job_runs_in_background(client, monkeypatch) -> None:
     assert payload is not None
     assert payload["status"] == "succeeded"
     assert payload["progress_percent"] == 100
-    assert payload["result"]["city"] == "徐州"
+    assert payload["result"]["city"] == "本地城市"
     assert payload["result"]["area_keyword"] == "云龙区"
     assert payload["result"]["count"] == 2
+

@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 
@@ -86,8 +86,8 @@ def test_llm_service_builds_copilot_prompt() -> None:
     )
 
     assert messages[0]["role"] == "system"
-    assert "梦未同城获客工作台" in messages[0]["content"]
-    assert "不截流、不窃取" in messages[0]["content"]
+    assert "梦未同城增长工作台" in messages[0]["content"]
+    assert "不承接、不窃取" in messages[0]["content"]
     assert "六步走战略" in messages[0]["content"]
     assert messages[1]["role"] == "system"
     assert "SOP 第 5 步" in messages[1]["content"]
@@ -96,3 +96,4 @@ def test_llm_service_builds_copilot_prompt() -> None:
     assert messages[2]["role"] == "assistant"
     assert messages[3]["role"] == "user"
     assert messages[3]["content"] == "帮我看看账号状态"
+

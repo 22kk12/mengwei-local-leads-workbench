@@ -1,9 +1,9 @@
-<template>
+﻿<template>
   <div class="space-y-6">
     <el-card shadow="never" class="!border-gray-200">
       <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h2 class="text-2xl font-semibold text-gray-900">矩阵账号自动化养号策略</h2>
+          <h2 class="text-2xl font-semibold text-gray-900">账号组自动化养号策略</h2>
           <p class="mt-3 text-sm leading-6 text-gray-600">
             用页内分层把策略配置与运行反馈拆开，避免长表单和状态信息混在一起影响操作节奏。
           </p>
@@ -22,7 +22,7 @@
         <div class="space-y-6 pt-2">
           <el-card shadow="never" class="!border-gray-200">
             <h3 class="text-lg font-semibold text-gray-900">创建高阶养号计划</h3>
-            <p class="mt-2 text-sm text-gray-500">批量选择账号后统一下发策略，系统会按既定节奏在本地环境中逐个执行。</p>
+            <p class="mt-2 text-sm text-gray-500">多条选择账号后统一下发策略，系统会按既定节奏在本地环境中逐个执行。</p>
 
             <el-form label-position="top" class="mt-5 space-y-5">
               <el-form-item label="选择账号">
@@ -69,14 +69,14 @@
                       <el-input
                         v-model="form.searchKeywords"
                         size="large"
-                        placeholder="多个词用逗号分隔，例如：婚庆布置，探店，紫砂壶"
+                        placeholder="多个词用逗号分隔，例如：婚庆布置，探店，本地产品"
                         clearable
                       />
                       <el-checkbox v-model="form.autoAppendZone">
                         自动拼接账号防区
                       </el-checkbox>
                       <p class="text-xs leading-6 text-gray-500">
-                        勾选后，系统将使用账号绑定的防区+关键词进行精准搜索（如：徐州紫砂壶），实现深度同城洗标签。
+                        勾选后，系统将使用账号绑定的防区+关键词进行精准搜索（如：本地城市本地产品），实现深度同城洗标签。
                       </p>
                     </div>
                   </el-form-item>
@@ -114,7 +114,7 @@
                   type="textarea"
                   :rows="5"
                   resize="none"
-                  placeholder="回车换行，例如：这泥料真润！&#10;学习了，同城支持一下"
+                  placeholder="回车换行，例如：这质感真不错！&#10;学习了，同城支持一下"
                 />
               </el-card>
 
@@ -124,7 +124,7 @@
 
               <div class="border-t border-gray-100 pt-4">
                 <el-button type="primary" size="large" class="!h-11 !px-8" :loading="submitting" @click="startWarmup">
-                  批量启动自动养号
+                  多条启动自动养号
                 </el-button>
               </div>
             </el-form>
@@ -621,3 +621,4 @@ onUnmounted(() => {
   actionLogSocket = null;
 });
 </script>
+

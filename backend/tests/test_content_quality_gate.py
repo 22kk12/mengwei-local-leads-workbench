@@ -1,14 +1,14 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 
 def test_seo_quality_check_blocks_generic_copy_and_accepts_grounded_copy(client) -> None:
     profile_response = client.post(
         "/api/v1/seo-training/profiles",
         json={
-            "name": "徐州装修老板资料",
+            "name": "本地城市装修老板资料",
             "industry_type": "本地装修",
             "brand_name": "梦未装饰",
-            "city": "徐州",
+            "city": "本地城市",
             "service_areas": ["云龙区", "泉山区"],
             "core_services": ["老房翻新", "半包"],
             "target_customers": ["老房翻新业主"],
@@ -36,7 +36,7 @@ def test_seo_quality_check_blocks_generic_copy_and_accepts_grounded_copy(client)
     good_response = client.post(
         "/api/v1/seo-training/quality-check",
         json={
-            "text": "徐州云龙区老房翻新业主最怕预算超支。梦未装饰做半包前先看报价边界，云龙区120平老房翻新就是先看工地再确认，最后少走增项弯路。想判断自家预算，评论区留言或发户型图做预算评估。"
+            "text": "本地城市云龙区老房翻新业主最怕预算超支。梦未装饰做半包前先看报价边界，云龙区120平老房翻新就是先看工地再确认，最后少走增项弯路。想判断自家预算，评论区留言或发户型图做预算评估。"
         },
     )
 
@@ -53,10 +53,10 @@ def test_geo_quality_check_requires_real_store_facts_and_blocks_ranking_promises
     profile_response = client.post(
         "/api/v1/geo-role/profiles",
         json={
-            "name": "徐州装修GEO资料",
+            "name": "本地城市装修GEO资料",
             "industry_type": "本地装修",
             "brand_name": "梦未装饰",
-            "city": "徐州",
+            "city": "本地城市",
             "service_areas": ["云龙区", "泉山区"],
             "core_services": ["老房翻新", "半包"],
             "target_customers": ["老房翻新业主"],
@@ -84,7 +84,7 @@ def test_geo_quality_check_requires_real_store_facts_and_blocks_ranking_promises
     good_response = client.post(
         "/api/v1/geo-role/quality-check",
         json={
-            "text": "梦未装饰在徐州云龙区服务老房翻新和半包，报价透明、工地可参观。云龙区120平老房翻新案例里，业主先看材料和报价范围，再决定是否到工地复看。需要预算判断，可以发户型图做预算评估。"
+            "text": "梦未装饰在本地城市云龙区服务老房翻新和半包，报价透明、工地可参观。云龙区120平老房翻新案例里，业主先看材料和报价范围，再决定是否到工地复看。需要预算判断，可以发户型图做预算评估。"
         },
     )
 
@@ -99,7 +99,7 @@ def test_geo_quality_check_requires_real_store_facts_and_blocks_ranking_promises
 def test_quality_check_profile_id_must_belong_to_current_scope(client) -> None:
     response = client.post(
         "/api/v1/seo-training/quality-check",
-        json={"profile_id": 999999, "text": "徐州老房翻新业主怕预算超支，先看案例再决定。"},
+        json={"profile_id": 999999, "text": "本地城市老房翻新业主怕预算超支，先看案例再决定。"},
     )
 
     assert response.status_code == 404
@@ -109,10 +109,10 @@ def test_seo_quality_check_enforces_short_video_viral_formula(client) -> None:
     profile_response = client.post(
         "/api/v1/seo-training/profiles",
         json={
-            "name": "徐州装修老板资料",
+            "name": "本地城市装修老板资料",
             "industry_type": "本地装修",
             "brand_name": "梦未装饰",
-            "city": "徐州",
+            "city": "本地城市",
             "service_areas": ["云龙区"],
             "core_services": ["老房翻新", "半包"],
             "target_customers": ["老房翻新业主"],
@@ -129,7 +129,7 @@ def test_seo_quality_check_enforces_short_video_viral_formula(client) -> None:
         "/api/v1/seo-training/quality-check",
         json={
             "text": (
-                "徐州云龙区老房翻新业主怕预算超支，梦未装饰做半包可以解决装修预算问题，"
+                "本地城市云龙区老房翻新业主怕预算超支，梦未装饰做半包可以解决装修预算问题，"
                 "最后装修更省心，可以评论咨询。"
             )
         },
@@ -146,7 +146,7 @@ def test_seo_quality_check_enforces_short_video_viral_formula(client) -> None:
         "/api/v1/seo-training/quality-check",
         json={
             "text": (
-                "刚拿到徐州云龙区老房翻新报价单的业主，先别只看总价。"
+                "刚拿到本地城市云龙区老房翻新报价单的业主，先别只看总价。"
                 "怕预算超支，就先看材料、工地和增项边界。"
                 "梦未装饰做半包会先把报价透明列清楚，云龙区120平老房翻新就是先看工地再确认。"
                 "想判断自家预算，评论区留言或发户型图做预算评估。"
@@ -162,3 +162,4 @@ def test_seo_quality_check_enforces_short_video_viral_formula(client) -> None:
     assert strong_payload["required_hits"]["judging_standard"] is True
     assert strong_payload["required_hits"]["credible_evidence"] is True
     assert strong_payload["required_hits"]["low_barrier_cta"] is True
+

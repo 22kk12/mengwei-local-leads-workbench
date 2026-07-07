@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
@@ -7,7 +7,7 @@ def test_create_list_and_activate_license_code(client) -> None:
     create_response = client.post(
         "/api/v1/licenses",
         json={
-            "customer_name": "徐州门店",
+            "customer_name": "本地城市门店",
             "plan_name": "企业版",
             "role": "admin",
             "max_devices": 1,
@@ -16,7 +16,7 @@ def test_create_list_and_activate_license_code(client) -> None:
     )
     assert create_response.status_code == 201
     created = create_response.json()
-    assert created["customer_name"] == "徐州门店"
+    assert created["customer_name"] == "本地城市门店"
     assert created["role"] == "admin"
     assert created["status"] == "unused"
     assert created["bound_device_count"] == 0
@@ -162,3 +162,4 @@ def test_activate_license_rejects_expired_code(client) -> None:
     )
     assert response.status_code == 403
     assert "已过期" in response.json()["detail"]
+

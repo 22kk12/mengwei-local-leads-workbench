@@ -1,9 +1,9 @@
-<template>
+﻿<template>
   <div class="fission-workstation-page">
     <el-card shadow="never" class="workflow-shell">
       <el-steps :active="currentStep" finish-status="success" align-center class="compact-steps">
         <el-step title="1. 策略与语料" description="先定义内容骨架" />
-        <el-step title="2. AI 导演剧本" description="批量生成多套内容变体" />
+        <el-step title="2. AI 导演剧本" description="多条生成多套内容变体" />
         <el-step title="3. 自动渲染" description="每个视频绑定一套剧本渲染" />
         <el-step title="4. 任务装填发布" description="独立文案入全局池" />
       </el-steps>
@@ -746,9 +746,9 @@ interface BatchTaskPreviewResponse {
 const router = useRouter();
 const currentStep = ref(0);
 const deliveryPlatformOptions: Array<{ value: PublishPlatformKey; label: string }> = [
-  { value: "douyin", label: "抖音矩阵" },
-  { value: "wechat_channels_web", label: "视频号矩阵" },
-  { value: "xiaohongshu", label: "小红书矩阵" },
+  { value: "douyin", label: "抖音内容组" },
+  { value: "wechat_channels_web", label: "视频号内容组" },
+  { value: "xiaohongshu", label: "小红书内容组" },
 ];
 const COPIES_PER_ACCOUNT = 2;
 
@@ -928,7 +928,7 @@ const selectedAccountSummary = computed(() => {
     return "当前没有可用账号，请先到账号管理添加并连接抖音、视频号或小红书账号。";
   }
   if (!selectedAccountIds.value.length) {
-    return "未选择账号，当前会按通用策略批量裂变文案。";
+    return "未选择账号，当前会按通用策略多条裂变文案。";
   }
   return `已选择 ${selectedAccountIds.value.length} 个账号，导演剧本会按账号人设逐个生成。`;
 });
@@ -979,10 +979,10 @@ const canQueueTasks = computed(() => {
 });
 const deliveryStrategyHint = computed(() => {
   if (deliveryStrategy.value === "single_platform") {
-    return "同一批成片只进入一个平台矩阵，适合当前最稳的商业投放。";
+    return "同一批成片只进入一个平台内容组，适合当前最稳的商业投放。";
   }
   if (deliveryStrategy.value === "dual_platform_copy") {
-    return "同一份成片复制到两个平台矩阵，适合先打通小红书和视频号，或复制到抖音加视频号。";
+    return "同一份成片复制到两个平台内容组，适合先打通小红书和视频号，或复制到抖音加视频号。";
   }
   return "每条任务按你选定的发布账号定向入池，不再走混合账号池。";
 });
@@ -1273,9 +1273,9 @@ function accountDisplayName(account: AccountOption): string {
 }
 
 function platformLabel(platform: string): string {
-  if (platform === "douyin") return "抖音矩阵";
-  if (platform === "wechat_channels_web" || platform === "wechat_channels") return "视频号矩阵";
-  if (platform === "xiaohongshu") return "小红书矩阵";
+  if (platform === "douyin") return "抖音内容组";
+  if (platform === "wechat_channels_web" || platform === "wechat_channels") return "视频号内容组";
+  if (platform === "xiaohongshu") return "小红书内容组";
   return platform;
 }
 

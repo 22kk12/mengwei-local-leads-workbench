@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from copy import deepcopy
 from typing import Any
@@ -50,12 +50,12 @@ DOUBAO_CONTENT_TYPES = (
 )
 
 DOUBAO_RENOVATION_TEMPLATE: dict[str, Any] = {
-    "city": "徐州",
+    "city": "本地城市",
     "service_areas": ["云龙区", "泉山区", "铜山区", "新城区", "重点小区", "商圈", "别墅区"],
     "industry_type": "本地装修服务 / 全案设计 / 老房改造 / 改善型住宅装修 / 别墅装修",
     "target_audience": "新房装修业主、老房翻新业主、改善型住宅业主、别墅/大平层业主、担心预算超支和施工落地的客户",
     "decision_keywords": [
-        "徐州装修公司怎么选",
+        "本地城市装修公司怎么选",
         "装修预算",
         "装修报价",
         "半包",
@@ -129,3 +129,4 @@ def get_geo_ai_source_strategy(entity_profile: dict[str, Any] | None) -> dict[st
         if primary or secondary:
             return {"primary_sources": primary, "secondary_sources": secondary}
     return default_ai_source_strategy(get_geo_target_ai(profile))
+

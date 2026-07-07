@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 import logging
@@ -56,7 +56,7 @@ def build_local_fallback_reply(payload: CopilotChatRequest) -> str:
         return (
             "云端创意引擎当前不可用，我先给你流程建议。\n"
             f"当前步骤：{step}\n"
-            "先准备 1 条真实视频素材，再补齐五维语料矩阵，最后只生成 20 到 30 条高质量文案，不要一口气堆几百条。"
+            "先准备 1 条真实视频素材，再补齐五维语料内容组，最后只生成 20 到 30 条高质量文案，不要一口气堆几百条。"
         )
 
     return (

@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from app.api.v1.routes import fission as fission_route_module
 from app.services.llm_service import LLMConfigurationError
@@ -9,10 +9,10 @@ def _create_training_profile(client, headers: dict[str, str] | None = None) -> d
         "/api/v1/seo-training/profiles",
         headers=headers or {},
         json={
-            "name": "徐州装修老板资料",
+            "name": "本地城市装修老板资料",
             "industry_type": "本地装修",
             "brand_name": "梦未装饰",
-            "city": "徐州",
+            "city": "本地城市",
             "service_areas": ["云龙区", "泉山区"],
             "core_services": ["老房翻新", "半包", "全案设计"],
             "target_customers": ["老房翻新业主", "准备装修的新房业主"],
@@ -35,10 +35,10 @@ def _create_geo_role_profile(client, headers: dict[str, str] | None = None) -> d
         "/api/v1/geo-role/profiles",
         headers=headers or {},
         json={
-            "name": "徐州装修GEO资料",
+            "name": "本地城市装修GEO资料",
             "industry_type": "本地装修",
             "brand_name": "梦未装饰",
-            "city": "徐州",
+            "city": "本地城市",
             "service_areas": ["云龙区", "泉山区"],
             "core_services": ["老房翻新", "半包", "全案设计"],
             "target_customers": ["老房翻新业主", "准备装修的新房业主"],
@@ -72,7 +72,7 @@ def test_seo_training_profile_crud_and_active_profile(client) -> None:
 
     listed = client.get("/api/v1/seo-training/profiles")
     assert listed.status_code == 200
-    assert listed.json()[0]["name"] == "徐州装修老板资料"
+    assert listed.json()[0]["name"] == "本地城市装修老板资料"
 
 
 def test_fission_assist_uses_active_training_profile_when_llm_unavailable(client, monkeypatch) -> None:
@@ -88,7 +88,7 @@ def test_fission_assist_uses_active_training_profile_when_llm_unavailable(client
     assert response.status_code == 200
     payload = response.json()
     combined = str(payload)
-    assert "徐州" in combined
+    assert "本地城市" in combined
     assert "老房翻新" in combined
     assert "预算超支" in combined
     assert "云龙区 120 平老房翻新" in combined
@@ -102,8 +102,8 @@ def test_fission_director_script_passes_training_context_to_persona_generation(c
         json={
             "platform": "douyin",
             "account_uid": "douyin-training-profile",
-            "display_name": "徐州设计师号",
-            "target_city": "徐州",
+            "display_name": "本地城市设计师号",
+            "target_city": "本地城市",
             "area_keyword": "云龙区",
             "auth_status": "connected",
         },
@@ -131,7 +131,7 @@ def test_fission_director_script_passes_training_context_to_persona_generation(c
                     "variant_id": "variant_01",
                     "account_id": account["id"],
                     "post_text": "梦未装饰只讲真实预算和工地。",
-                    "seo_tags": ["徐州装修", "老房翻新"],
+                    "seo_tags": ["本地城市装修", "老房翻新"],
                     "subtitle_text": "老房翻新先看预算边界",
                     "timeline_script": [
                         {"start_sec": 0, "end_sec": 2, "action": "add_text_card", "content": "先别急着签"},
@@ -152,7 +152,7 @@ def test_fission_director_script_passes_training_context_to_persona_generation(c
         "/api/v1/fission/director-script",
         json={
             "keyword": "装修",
-            "city": "徐州",
+            "city": "本地城市",
             "zone_tag": "云龙区",
             "account_ids": [account["id"]],
             "training_profile_id": profile["id"],
@@ -188,8 +188,9 @@ def test_geo_keyword_expand_uses_active_geo_role_profile(client) -> None:
     assert response.status_code == 200
     payload = response.json()
     combined = str(payload)
-    assert "徐州装修公司怎么选" in combined
-    assert "徐州云龙区装修公司" in combined
+    assert "本地城市装修公司怎么选" in combined
+    assert "本地城市云龙区装修公司" in combined
     assert "老房翻新" in combined
     assert "预算超支" in combined
     assert "云龙区 120 平老房翻新" in combined
+

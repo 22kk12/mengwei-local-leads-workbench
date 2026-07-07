@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import importlib.util
 from pathlib import Path
@@ -51,7 +51,7 @@ def test_commercial_preflight_reports_missing_required_file(tmp_path) -> None:
         'set "ADMIN_WEB_ENABLED=false"\n'
         "http://127.0.0.1:8000/api/v1/health\n"
         "正式环境\n"
-        "正在启动梦未同城获客系统正式版\n"
+        "正在启动梦未同城增长系统正式版\n"
         "本地服务端口\n"
         "Open-Logs.cmd\n",
         encoding="utf-8",
@@ -63,3 +63,4 @@ def test_commercial_preflight_reports_missing_required_file(tmp_path) -> None:
     assert summary["ready"] is False
     assert summary["error_count"] > 0
     assert checks["formal_package_script"]["level"] == "error"
+

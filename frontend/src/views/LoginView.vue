@@ -1,9 +1,9 @@
-<template>
+﻿<template>
   <div class="flex h-full items-center justify-center bg-gradient-to-br from-slate-100 via-white to-blue-50 px-6">
     <div class="grid w-full max-w-5xl gap-8 lg:grid-cols-[1.1fr_0.9fr]">
       <section class="hidden rounded-3xl bg-gradient-to-br from-blue-600 via-blue-500 to-cyan-500 p-10 text-white shadow-xl lg:block">
         <p class="text-sm font-medium tracking-[0.28em] text-blue-100">梦未科技私有化部署版</p>
-        <h1 class="mt-6 text-4xl font-semibold leading-[1.3]">同城获客工作台</h1>
+        <h1 class="mt-6 text-4xl font-semibold leading-[1.3]">同城增长工作台</h1>
         <p class="mt-4 text-lg leading-8 text-blue-50">本地 RPA 内容分发 + SEO 优化引擎</p>
 
         <div class="mt-10 space-y-4 rounded-2xl bg-white/10 p-6 backdrop-blur-sm">
@@ -68,7 +68,7 @@
           <el-input
             v-model="licenseForm.deviceName"
             size="large"
-            placeholder="请输入设备备注，例如：徐州运营电脑"
+            placeholder="请输入设备备注，例如：本地城市运营电脑"
             @keyup.enter="activateAndEnter"
           />
         </div>
@@ -238,3 +238,4 @@ onMounted(async () => {
   }
 });
 </script>
+

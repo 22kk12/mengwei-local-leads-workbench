@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from "vue-router";
+﻿import { createRouter, createWebHistory } from "vue-router";
 
 import MainLayout from "../layout/MainLayout.vue";
 import AccountManagerView from "../views/AccountManagerView.vue";
@@ -157,7 +157,8 @@ router.beforeEach(async (to) => {
 });
 
 router.afterEach((to) => {
-  document.title = `\u540c\u57ce\u83b7\u5ba2\u5de5\u4f5c\u53f0 - ${String(to.meta.title || "\u63a7\u5236\u53f0")}`;
+  document.title = `\u540c\u57ce\u589e\u957f\u5de5\u4f5c\u53f0 - ${String(to.meta.title || "\u63a7\u5236\u53f0")}`;
 });
 
 export default router;
+

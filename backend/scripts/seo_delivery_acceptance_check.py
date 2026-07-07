@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import argparse
 import json
@@ -12,7 +12,7 @@ from urllib.request import Request, urlopen
 DEFAULT_BASE_URL = "http://127.0.0.1:8000/api"
 CONNECTED_ACCOUNT_STATUSES = {"connected", "active"}
 DEFAULT_PLATFORMS = ("wechat_channels_web", "xiaohongshu")
-DEFAULT_KEYWORD = "徐州同城探店"
+DEFAULT_KEYWORD = "本地城市同城探店"
 REQUEST_TIMEOUT_SECONDS = 60
 
 
@@ -415,7 +415,7 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--video-path", default="", help="Existing local MP4 path used for task preview contract check.")
     parser.add_argument("--source-video-path", default="", help="Existing raw MP4 path used to run SEO video processing first.")
     parser.add_argument("--keyword", default=DEFAULT_KEYWORD, help="SEO seed keyword for matrix generation.")
-    parser.add_argument("--city", default="徐州")
+    parser.add_argument("--city", default="本地城市")
     parser.add_argument("--zone-tag", default="云龙区")
     parser.add_argument("--poi-name", default="万达广场")
     parser.add_argument("--auto-click-channels", action="store_true", help="Include auto_click_publish=true for Channels preview payload.")
@@ -509,3 +509,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

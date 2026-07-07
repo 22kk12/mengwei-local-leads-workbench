@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import hashlib
 from datetime import timedelta
@@ -47,10 +47,10 @@ def test_fission_assist_endpoint_returns_mock_matrix(client) -> None:
 
 def test_fission_subtitle_script_endpoint_returns_generated_lines(client, monkeypatch) -> None:
     async def fake_generate_subtitle_script(*, keyword: str, matrix: dict[str, list[str]]) -> list[str]:
-        assert keyword == "徐州装修"
-        assert matrix["subject"] == ["徐州装修公司怎么选"]
+        assert keyword == "本地城市装修"
+        assert matrix["subject"] == ["本地城市装修公司怎么选"]
         return [
-            "徐州装修怎么选，先看这一条。",
+            "本地城市装修怎么选，先看这一条。",
             "先看材料和工地，再谈报价差异。",
             "评论区留词，我把避坑清单发你。",
         ]
@@ -60,9 +60,9 @@ def test_fission_subtitle_script_endpoint_returns_generated_lines(client, monkey
     response = client.post(
         "/api/fission/subtitle-script",
         json={
-            "keyword": "徐州装修",
+            "keyword": "本地城市装修",
             "scene": ["刚收房最怕报价踩坑"],
-            "subject": ["徐州装修公司怎么选"],
+            "subject": ["本地城市装修公司怎么选"],
             "suffix": ["价格差在哪"],
             "advantage": ["材料源头直供"],
             "call_to_action": ["评论区留词领清单"],
@@ -71,13 +71,13 @@ def test_fission_subtitle_script_endpoint_returns_generated_lines(client, monkey
 
     assert response.status_code == 200
     payload = response.json()
-    assert payload["keyword"] == "徐州装修"
+    assert payload["keyword"] == "本地城市装修"
     assert payload["script_lines"] == [
-        "徐州装修怎么选，先看这一条。",
+        "本地城市装修怎么选，先看这一条。",
         "先看材料和工地，再谈报价差异。",
         "评论区留词，我把避坑清单发你。",
     ]
-    assert payload["subtitle_text"] == "徐州装修怎么选，先看这一条。\n先看材料和工地，再谈报价差异。\n评论区留词，我把避坑清单发你。"
+    assert payload["subtitle_text"] == "本地城市装修怎么选，先看这一条。\n先看材料和工地，再谈报价差异。\n评论区留词，我把避坑清单发你。"
 
 
 def test_fission_director_script_endpoint_returns_structured_script(client, monkeypatch) -> None:
@@ -89,20 +89,20 @@ def test_fission_director_script_endpoint_returns_structured_script(client, monk
         zone_tag: str = "",
         video_duration_hint: int = 12,
     ) -> dict[str, object]:
-        assert keyword == "徐州装修"
-        assert city == "徐州"
+        assert keyword == "本地城市装修"
+        assert city == "本地城市"
         assert zone_tag == "铜山区"
         assert video_duration_hint == 15
-        assert matrix["subject"] == ["徐州装修公司怎么选"]
+        assert matrix["subject"] == ["本地城市装修公司怎么选"]
         return {
             "keyword": keyword,
             "city": city,
             "zone_tag": zone_tag,
             "post_text": "同城装修先看工地，再看材料，评论区留词领清单。",
-            "seo_tags": ["徐州同城", "铜山区", "徐州装修公司怎么选"],
+            "seo_tags": ["本地城市同城", "铜山区", "本地城市装修公司怎么选"],
             "timeline_script": [
                 {"start_sec": 0, "end_sec": 2, "action": "add_text_card", "content": "刚拿房先别急着装"},
-                {"start_sec": 2, "end_sec": 8, "action": "add_subtitle", "content": "徐州装修公司怎么选，先看工地和材料"},
+                {"start_sec": 2, "end_sec": 8, "action": "add_subtitle", "content": "本地城市装修公司怎么选，先看工地和材料"},
                 {"start_sec": 8, "end_sec": 15, "action": "add_cta", "content": "评论区留词，我把避坑清单发你"},
             ],
         }
@@ -112,12 +112,12 @@ def test_fission_director_script_endpoint_returns_structured_script(client, monk
     response = client.post(
         "/api/fission/director-script",
         json={
-            "keyword": "徐州装修",
-            "city": "徐州",
+            "keyword": "本地城市装修",
+            "city": "本地城市",
             "zone_tag": "铜山区",
             "video_duration_hint": 15,
             "scene": ["刚拿房最怕报价踩坑"],
-            "subject": ["徐州装修公司怎么选"],
+            "subject": ["本地城市装修公司怎么选"],
             "suffix": ["价格差在哪"],
             "advantage": ["实体店能现场看样"],
             "call_to_action": ["评论区留词领清单"],
@@ -127,7 +127,7 @@ def test_fission_director_script_endpoint_returns_structured_script(client, monk
     assert response.status_code == 200
     payload = response.json()
     assert payload["post_text"] == "同城装修先看工地，再看材料，评论区留词领清单。"
-    assert payload["seo_tags"] == ["徐州同城", "铜山区", "徐州装修公司怎么选"]
+    assert payload["seo_tags"] == ["本地城市同城", "铜山区", "本地城市装修公司怎么选"]
     assert payload["timeline_script"][0]["action"] == "add_text_card"
     assert payload["timeline_script"][2]["action"] == "add_cta"
 
@@ -540,7 +540,7 @@ def test_video_obfuscate_endpoint_passes_auto_edit_configuration(client, workspa
         assert normalize_portrait is False
         assert trim_head_max_seconds == 1.2
         assert trim_tail_max_seconds == 0.7
-        assert intro_text == "徐州装修避坑先看这一条"
+        assert intro_text == "本地城市装修避坑先看这一条"
         assert timeline_script == []
         Path(output_path).write_bytes(b"auto-edit-output")
         return output_path
@@ -555,7 +555,7 @@ def test_video_obfuscate_endpoint_passes_auto_edit_configuration(client, workspa
             "normalize_portrait": False,
             "trim_head_max_seconds": 1.2,
             "trim_tail_max_seconds": 0.7,
-            "intro_text": "徐州装修避坑先看这一条",
+            "intro_text": "本地城市装修避坑先看这一条",
         },
     )
 
@@ -771,7 +771,7 @@ def test_tasks_create_batch_pairs_multiple_variants_into_global_ammo_pool(client
                 {"original_video_path": "C:/videos/source-b.mp4", "obfuscated_video_path": str(variant_b), "obfuscated_video_md5": "md5-b"},
             ],
             "fission_texts": ["Xuzhou local copy 1", "Xuzhou local copy 2", "Xuzhou local copy 3"],
-            "local_tags": "#徐州 #同城",
+            "local_tags": "#本地城市 #同城",
         },
     )
 
@@ -783,7 +783,7 @@ def test_tasks_create_batch_pairs_multiple_variants_into_global_ammo_pool(client
     global_tasks = [task for task in task_list if task["id"] in payload["task_ids"]]
     assert len(global_tasks) == 3
     assert {task["account_id"] for task in global_tasks} == {None}
-    assert {task["local_tags"] for task in global_tasks} == {"#徐州 #同城"}
+    assert {task["local_tags"] for task in global_tasks} == {"#本地城市 #同城"}
     assert {task["obfuscated_video_md5"] for task in global_tasks} == {"md5-a", "md5-b"}
 
 
@@ -804,7 +804,7 @@ def test_tasks_create_batch_cycles_single_director_copy_across_multiple_variants
                 {"original_video_path": "C:/videos/source-b.mp4", "obfuscated_video_path": str(variant_b), "obfuscated_video_md5": "director-b"},
             ],
             "fission_texts": ["同城装修先看工地，再看材料，评论区留词领清单。"],
-            "local_tags": "#徐州同城 #铜山区",
+            "local_tags": "#本地城市同城 #铜山区",
         },
     )
 
@@ -964,7 +964,7 @@ def test_tasks_create_batch_builds_account_copy_poi_matrix(client, workspace_tmp
                 "platform": "douyin",
                 "account_uid": f"douyin-matrix-{index}",
                 "display_name": f"账号{index + 1}",
-                "target_city": "徐州",
+                "target_city": "本地城市",
                 "area_keyword": "云龙区",
                 "auth_status": "connected",
                 "persona_config": {"role_identity": f"设计师{index + 1}", "speaking_tone": "真实直接"},
@@ -1001,7 +1001,7 @@ def test_tasks_create_batch_builds_account_copy_poi_matrix(client, workspace_tmp
     fetch_response = client.post(
         "/api/v1/business/poi/fetch",
         headers=headers,
-        json={"city": "徐州", "area_keyword": "云龙区", "account_id": None},
+        json={"city": "本地城市", "area_keyword": "云龙区", "account_id": None},
     )
     assert fetch_response.status_code == 200
 
@@ -1013,7 +1013,7 @@ def test_tasks_create_batch_builds_account_copy_poi_matrix(client, workspace_tmp
         json={
             "target_account_ids": account_ids,
             "obfuscated_video_path": str(video_file),
-            "city": "徐州",
+            "city": "本地城市",
             "zone_tag": "云龙区",
             "fission_texts": ["文案A", "文案B", "文案C"],
             "edit_settings": {
@@ -1060,7 +1060,7 @@ def test_tasks_preview_batch_uses_one_km_deployable_poi_pool(client, workspace_t
         json={
             "platform": "douyin",
             "account_uid": "douyin-poi-spacing",
-            "target_city": "徐州",
+            "target_city": "本地城市",
             "area_keyword": "云龙区",
             "auth_status": "connected",
         },
@@ -1089,7 +1089,7 @@ def test_tasks_preview_batch_uses_one_km_deployable_poi_pool(client, workspace_t
     fetch_response = client.post(
         "/api/v1/business/poi/fetch",
         headers=headers,
-        json={"city": "徐州", "area_keyword": "云龙区", "account_id": None},
+        json={"city": "本地城市", "area_keyword": "云龙区", "account_id": None},
     )
     assert fetch_response.status_code == 200
 
@@ -1101,7 +1101,7 @@ def test_tasks_preview_batch_uses_one_km_deployable_poi_pool(client, workspace_t
         json={
             "account_id": account["id"],
             "obfuscated_video_path": str(video_file),
-            "city": "徐州",
+            "city": "本地城市",
             "zone_tag": "云龙区",
             "fission_texts": ["文案A", "文案B", "文案C"],
         },
@@ -1428,3 +1428,4 @@ def test_tasks_preview_batch_reports_poi_shortage_without_creating_tasks(
     assert payload["available_poi_count"] == 1
     assert payload["missing"] == ["今日 POI 池不足：需要 4 个，当前可用 1 个"]
     assert client.get("/api/v1/local-tasks", headers=headers).json() == []
+

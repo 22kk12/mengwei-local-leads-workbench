@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import asyncio
 import json
@@ -49,7 +49,7 @@ def test_log_distributor_broadcast_filters_by_account_id() -> None:
                 timestamp="2026-05-10T00:00:00+00:00",
                 account_id=101,
                 action_type="SEARCH_FILL",
-                message="键入关键词：徐州",
+                message="键入关键词：本地城市",
                 status="SUCCESS",
             )
         )
@@ -68,3 +68,4 @@ def test_log_distributor_broadcast_filters_by_account_id() -> None:
 def test_parse_account_ids_accepts_comma_separated_values() -> None:
     assert _parse_account_ids("1, 2，bad,3") == {1, 2, 3}
     assert _parse_account_ids("") is None
+

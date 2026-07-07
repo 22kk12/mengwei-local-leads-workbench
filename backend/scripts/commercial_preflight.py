@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import argparse
 import json
@@ -77,7 +77,7 @@ def _check_formal_launcher(repo_root: Path, checks: list[PreflightCheck]) -> Non
         "admin_disabled": 'set "ADMIN_WEB_ENABLED=false"',
         "health_wait": "/api/v1/health",
         "formal_env_label": "正式环境",
-        "friendly_startup_text": "正在启动梦未同城获客系统正式版",
+        "friendly_startup_text": "正在启动梦未同城增长系统正式版",
         "friendly_port_error": "本地服务端口",
         "logs_entrypoint": "Open-Logs.cmd",
     }
@@ -211,3 +211,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

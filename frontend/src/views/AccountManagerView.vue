@@ -1,11 +1,11 @@
-<template>
+﻿<template>
   <div class="space-y-6">
     <el-card shadow="never" class="!rounded-xl !border-gray-200">
       <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div>
-          <h2 class="text-2xl font-semibold text-gray-900">矩阵账号管理</h2>
+          <h2 class="text-2xl font-semibold text-gray-900">账号组管理</h2>
           <p class="mt-3 text-sm leading-6 text-gray-600">
-            统一管理已接管的矩阵账号，并为每个账号绑定目标城市与负责区域。后台调度器会按这两个标签，把对应区县的任务自动派发给匹配账号。
+            统一管理已接管的账号组，并为每个账号绑定目标城市与负责区域。后台调度器会按这两个标签，把对应区县的任务自动派发给匹配账号。
           </p>
         </div>
         <el-button type="primary" size="large" @click="openCreateDialog">+ 扫码接管新账号</el-button>
@@ -16,7 +16,7 @@
       <el-col :xs="24" :md="8">
         <el-card shadow="never" class="!rounded-xl !border-gray-200">
           <el-statistic title="总接管账号数" :value="totalAccountCount" />
-          <p class="mt-3 text-sm text-gray-500">当前系统内已登记的矩阵账号总量。</p>
+          <p class="mt-3 text-sm text-gray-500">当前系统内已登记的账号组总量。</p>
         </el-card>
       </el-col>
       <el-col :xs="24" :md="8">
@@ -62,7 +62,7 @@
         </el-select>
         <el-button :loading="loading" @click="loadAccounts">刷新账号</el-button>
         <el-button type="primary" plain :loading="batchChecking" :disabled="!accounts.length" @click="batchRefreshAccountStatus">
-          批量体检账号
+          多条体检账号
         </el-button>
       </div>
 
@@ -175,12 +175,12 @@
 
         <div class="space-y-4">
           <el-form-item label="目标城市" required>
-            <el-input v-model="createForm.targetCity" placeholder="例如：徐州" />
+            <el-input v-model="createForm.targetCity" placeholder="例如：本地城市" />
           </el-form-item>
           <el-form-item label="人设角色" required>
             <el-input
               v-model="createForm.roleIdentity"
-              placeholder="例如：徐州老房改造设计师、工地巡检号、本地门店老板"
+              placeholder="例如：本地城市老房改造设计师、工地巡检号、本地门店老板"
             />
           </el-form-item>
           <el-alert
@@ -233,7 +233,7 @@
           </div>
           <div class="grid gap-4 md:grid-cols-2">
             <el-form-item label="账号身份">
-              <el-input v-model="personaForm.roleIdentity" placeholder="例如：徐州老房改造设计师、工地巡检号" />
+              <el-input v-model="personaForm.roleIdentity" placeholder="例如：本地城市老房改造设计师、工地巡检号" />
             </el-form-item>
             <el-form-item label="说话方式">
               <el-input v-model="personaForm.speakingTone" placeholder="例如：直接、讲预算细节、少说空话" />
@@ -821,13 +821,13 @@ async function batchRefreshAccountStatus(): Promise<void> {
       body: JSON.stringify({ account_ids: accounts.value.map((account) => account.id) }),
     }, 180000);
     const payload = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(payload.detail || "账号批量体检失败");
+    if (!response.ok) throw new Error(payload.detail || "账号多条体检失败");
     ElMessage.success(
       `体检完成：可发布 ${payload.connected_count ?? 0} 个，需登录 ${payload.login_failed_count ?? 0} 个，需复查 ${payload.check_timeout_count ?? 0} 个`,
     );
     await loadAccounts();
   } catch (error) {
-    ElMessage.error(error instanceof Error ? error.message : "账号批量体检失败");
+    ElMessage.error(error instanceof Error ? error.message : "账号多条体检失败");
   } finally {
     batchChecking.value = false;
   }
@@ -855,3 +855,4 @@ onMounted(() => {
   void loadAccounts();
 });
 </script>
+

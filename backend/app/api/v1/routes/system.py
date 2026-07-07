@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from datetime import datetime, timezone
 import json
@@ -111,9 +111,9 @@ async def get_commercial_readiness(
     message = (
         "当前不建议开始客户试跑，请先处理红色问题。"
         if blocking
-        else "当前可以小批量试跑，但需要盯住黄色提醒。"
+        else "当前可以小多条试跑，但需要盯住黄色提醒。"
         if warnings
-        else "当前满足小批量客户试跑条件。"
+        else "当前满足小多条客户试跑条件。"
     )
     return CommercialReadinessResponse(
         ready=ready,
@@ -220,8 +220,8 @@ async def test_local_map_provider_config(payload: MapProviderTestRequest) -> Map
                     "language": "zh_cn",
                     "csid": "map_config_test",
                     "callback": service.PROXY_CALLBACK,
-                    "keywords": "徐州市",
-                    "city": "徐州",
+                    "keywords": "本地城市市",
+                    "city": "本地城市",
                     "citylimit": "true",
                     "offset": 1,
                     "page": 1,
@@ -237,8 +237,8 @@ async def test_local_map_provider_config(payload: MapProviderTestRequest) -> Map
                 url=service.OFFICIAL_TEXT_SEARCH_URL,
                 params={
                     "key": config.amap_api_key.strip(),
-                    "keywords": "徐州市",
-                    "city": "徐州",
+                    "keywords": "本地城市市",
+                    "city": "本地城市",
                     "citylimit": "true",
                     "offset": 1,
                     "page": 1,
@@ -748,3 +748,4 @@ def _safe_unlink(path: Path) -> None:
         path.unlink(missing_ok=True)
     except OSError:
         pass
+

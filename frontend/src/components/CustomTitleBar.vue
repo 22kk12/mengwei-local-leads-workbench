@@ -7,7 +7,7 @@
         梦
       </div>
       <div data-tauri-drag-region class="min-w-0">
-        <p class="truncate text-sm font-semibold text-gray-900">梦未获客工作台</p>
+        <p class="truncate text-sm font-semibold text-gray-900">梦未同城增长工作台</p>
         <p class="truncate text-xs text-gray-500">{{ subtitle }}</p>
       </div>
       <span

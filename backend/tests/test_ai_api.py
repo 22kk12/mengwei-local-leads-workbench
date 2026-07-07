@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from app.api.v1.routes import ai as ai_route_module
 from app.services.llm_service import AIEngineError, LLMConfigurationError, LLMService, _geo_content_guidance
@@ -73,7 +73,7 @@ def test_llm_service_builds_copy_prompt_for_wenan() -> None:
     messages = service._build_messages(keyword="南京婚庆布置", task_type="wenan")
 
     assert messages[0]["role"] == "system"
-    assert "同城获客行业大模型" in messages[0]["content"]
+    assert "同城增长行业大模型" in messages[0]["content"]
     assert messages[1]["role"] == "user"
     assert "生成 5 条适合本地实体商家发布短视频的高质量中文文案" in messages[1]["content"]
     assert "路人钩子 -> 本地痛点 -> 判断标准 -> 可信证据 -> 低门槛 CTA" in messages[0]["content"]
@@ -107,3 +107,4 @@ def test_geo_content_guidance_supports_doubao_content_types() -> None:
     assert "地图商户页" in map_guidance
     assert "豆包问答模拟" in qa_guidance
     assert "不代表豆包真实收录或推荐" in qa_guidance
+

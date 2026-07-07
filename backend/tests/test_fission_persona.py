@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from app.api.v1.routes import fission as fission_route_module
 from app.services import FissionCopilot
@@ -205,8 +205,8 @@ def test_social_account_persona_patch_persists_and_is_used_by_director_script(cl
         json={
             "platform": "douyin",
             "account_uid": "douyin-persona-patch",
-            "display_name": "徐州设计师号",
-            "target_city": "徐州",
+            "display_name": "本地城市设计师号",
+            "target_city": "本地城市",
             "area_keyword": "云龙区",
             "auth_status": "connected",
         },
@@ -216,7 +216,7 @@ def test_social_account_persona_patch_persists_and_is_used_by_director_script(cl
         f"/api/v1/social-accounts/{account['id']}",
         json={
             "persona_config": {
-                "role_identity": "徐州老房改造设计师",
+                "role_identity": "本地城市老房改造设计师",
                 "speaking_tone": "直接、讲预算细节",
                 "visual_style": "shop",
                 "catchphrase": "先看户型图",
@@ -230,7 +230,7 @@ def test_social_account_persona_patch_persists_and_is_used_by_director_script(cl
 
     refreshed = client.get(f"/api/v1/social-accounts/{account['id']}")
     assert refreshed.status_code == 200
-    assert refreshed.json()["persona_config"]["role_identity"] == "徐州老房改造设计师"
+    assert refreshed.json()["persona_config"]["role_identity"] == "本地城市老房改造设计师"
     assert refreshed.json()["persona_config"]["store_features"] == "报价透明、工地可参观"
 
     captured_personas: list[dict[str, object]] = []
@@ -255,8 +255,8 @@ def test_social_account_persona_patch_persists_and_is_used_by_director_script(cl
                 {
                     "variant_id": "variant_01",
                     "account_id": account["id"],
-                    "post_text": "先看户型图，徐州老房改造预算要拆开看。",
-                    "seo_tags": ["徐州装修", "老房改造"],
+                    "post_text": "先看户型图，本地城市老房改造预算要拆开看。",
+                    "seo_tags": ["本地城市装修", "老房改造"],
                     "subtitle_text": "先看户型图",
                     "timeline_script": [
                         {"start_sec": 0, "end_sec": 2, "action": "add_text_card", "content": "先看户型图"},
@@ -276,8 +276,8 @@ def test_social_account_persona_patch_persists_and_is_used_by_director_script(cl
     response = client.post(
         "/api/v1/fission/director-script",
         json={
-            "keyword": "徐州装修",
-            "city": "徐州",
+            "keyword": "本地城市装修",
+            "city": "本地城市",
             "zone_tag": "云龙区",
             "account_ids": [account["id"]],
             "scene": ["老房翻新怕增项"],
@@ -290,7 +290,7 @@ def test_social_account_persona_patch_persists_and_is_used_by_director_script(cl
 
     assert response.status_code == 200
     persona_config = captured_personas[0]["persona_config"]
-    assert persona_config["role_identity"] == "徐州老房改造设计师"
+    assert persona_config["role_identity"] == "本地城市老房改造设计师"
     assert persona_config["industry_type"] == "本地装修"
     assert persona_config["target_audience"] == "老房翻新业主"
     assert persona_config["store_features"] == "报价透明、工地可参观"
@@ -414,3 +414,4 @@ def test_persona_director_prompt_uses_dynamic_saas_context() -> None:
     assert "爆点开头 -> 本地痛点 -> 可信证据 -> 行动入口" in combined_prompt
     for forbidden in ("装修", "工地", "设计师", "包工头"):
         assert forbidden not in combined_prompt
+

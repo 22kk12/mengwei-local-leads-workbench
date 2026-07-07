@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <section class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
     <div class="grid gap-5 xl:grid-cols-[360px,minmax(0,1fr)]">
       <div class="space-y-5">
@@ -14,7 +14,7 @@
           <div class="grid gap-4">
             <div>
               <p class="mb-2 text-sm font-medium text-gray-700">目标城市</p>
-              <el-input v-model="form.city" size="large" placeholder="例如：徐州、南京、苏州" />
+              <el-input v-model="form.city" size="large" placeholder="例如：本地城市、南京、苏州" />
             </div>
 
             <div>
@@ -485,3 +485,4 @@ onMounted(() => {
   void applyRuntimePolicy();
 });
 </script>
+

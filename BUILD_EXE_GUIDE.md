@@ -1,4 +1,4 @@
-# 梦未获客工作台 Windows EXE 打包方案
+﻿# 梦未增长工作台 Windows EXE 打包方案
 
 本文档用于规划“Vue + Tauri + Python FastAPI + Playwright”的私有化桌面部署流程。当前仓库已经具备 Tauri v2 桌面壳，后端 sidecar 仍按本文方案在后续阶段接入。
 
@@ -52,8 +52,8 @@ powershell -ExecutionPolicy Bypass -File scripts\build-friend-test-package.ps1
 建议最终安装目录结构如下：
 
 ```text
-梦未获客工作台/
-  梦未获客工作台.exe
+梦未增长工作台/
+  梦未增长工作台.exe
   resources/
     matrix-backend.exe
     ffmpeg.exe
@@ -317,3 +317,4 @@ data
 - 授权码绑定朋友电脑设备指纹。
 - 测试包不包含你的账号登录态、客户数据、API Key。
 - 软件内出现问题时能点击“一键修复系统引擎”。
+

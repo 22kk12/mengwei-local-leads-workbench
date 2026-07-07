@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from app.utils.poi_filter import (
     build_poi_mount_search_candidates,
@@ -63,7 +63,7 @@ def test_dedupe_poi_records_merges_same_first_four_chinese_prefix() -> None:
         {"id": "b4", "name": "保利云上地下停车场", "location": "117.210100,34.260100"},
     ]
 
-    deduped = dedupe_poi_records(records, city="徐州", zone_tag="云龙区")
+    deduped = dedupe_poi_records(records, city="本地城市", zone_tag="云龙区")
 
     assert len(deduped) == 1
     assert deduped[0]["prefix_key"] == "保利云上"
@@ -87,7 +87,7 @@ def test_dedupe_poi_records_does_not_merge_same_prefix_across_far_locations() ->
         {"id": "far-2", "name": "保利云上里", "location": "117.230000,34.280000"},
     ]
 
-    deduped = dedupe_poi_records(records, city="徐州", zone_tag="云龙区")
+    deduped = dedupe_poi_records(records, city="本地城市", zone_tag="云龙区")
 
     assert len(deduped) == 2
 
@@ -95,12 +95,12 @@ def test_dedupe_poi_records_does_not_merge_same_prefix_across_far_locations() ->
 def test_dedupe_poi_records_does_not_merge_same_prefix_across_zone_tags() -> None:
     yunlong = dedupe_poi_records(
         [{"id": "y-1", "name": "万达广场东区", "location": "117.210000,34.260000"}],
-        city="徐州",
+        city="本地城市",
         zone_tag="云龙区",
     )
     tongshan = dedupe_poi_records(
         [{"id": "t-1", "name": "万达广场西区", "location": "117.210200,34.260100"}],
-        city="徐州",
+        city="本地城市",
         zone_tag="铜山区",
     )
 
@@ -117,7 +117,7 @@ def test_dedupe_poi_records_merges_commercial_sub_landmarks_by_prefix() -> None:
         {"id": "g4", "name": "绿地中央广场地下停车场", "location": "117.220100,34.270100"},
     ]
 
-    deduped = dedupe_poi_records(records, city="徐州", zone_tag="云龙区")
+    deduped = dedupe_poi_records(records, city="本地城市", zone_tag="云龙区")
 
     assert len(deduped) == 1
     assert deduped[0]["parent_name"] == "绿地中央广场"
@@ -171,3 +171,4 @@ def test_build_poi_mount_search_candidates_degrades_from_parent_to_area_terms() 
     )
 
     assert candidates == ["中骏云景台", "城南商圈", "丁蜀街道", "宜兴市", "丁蜀"]
+

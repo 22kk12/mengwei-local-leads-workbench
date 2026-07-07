@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import asyncio
 import contextlib
@@ -81,9 +81,9 @@ def get_doubao_source_center_config() -> dict[str, object]:
         "content_types": list(DOUBAO_CONTENT_TYPES),
         "seo_execution_sources": ["douyin"],
         "disabled_auto_targets": [
-            {"platform": "douyin", "reason": "抖音走短视频 SEO 与同城矩阵发布链路，不在 GEO 菜单自动发布。"},
+            {"platform": "douyin", "reason": "抖音走短视频 SEO 与同城内容发布链路，不在 GEO 菜单自动发布。"},
             {"platform": "wechat_channels_web", "reason": "视频号走半自动短视频发布链路，不在 GEO 菜单自动发布。"},
-            {"platform": "xiaohongshu", "reason": "小红书走短视频 SEO 与矩阵半自动发布链路，不在 GEO 菜单自动发布。"},
+            {"platform": "xiaohongshu", "reason": "小红书走短视频 SEO 与内容半自动发布链路，不在 GEO 菜单自动发布。"},
             {"platform": "baijiahao", "reason": "后续扩展，当前不进入豆包信息源主流程。"},
             {"platform": "zhihu", "reason": "后续扩展，当前不进入豆包信息源主流程。"},
             {"platform": "wechat_official_account", "reason": "后续扩展，当前不进入豆包信息源主流程。"},
@@ -395,7 +395,7 @@ def _reject_invalid_geo_auto_platforms(platforms: Iterable[str]) -> None:
     if has_forbidden_geo_auto_platform(platform_list):
         raise HTTPException(
             status_code=422,
-            detail="抖音/视频号/小红书不进入 GEO 自动发布清单，请走各自的短视频 SEO 或矩阵发布链路。",
+            detail="抖音/视频号/小红书不进入 GEO 自动发布清单，请走各自的短视频 SEO 或内容发布链路。",
         )
     if has_unsupported_geo_auto_platform(platform_list):
         raise HTTPException(
@@ -1048,7 +1048,7 @@ def _build_geo_simulation_prompt(record: GeoAdvancedStrategy, question: str) -> 
     system_prompt = (
         "你是豆包专项 GEO v0.1 的问答模拟器，只能基于给定 GEO 档案作答，不能编造不存在的信息。"
         "当前目标 AI 是豆包。请围绕字节系图文和公开网页信号进行模拟：今日头条、官网/落地页、公开网页为优先信号，地图、点评、美团、百科等只作为补充信号。"
-        "抖音不属于 GEO 菜单自动发布目标，仍走短视频 SEO 与同城矩阵发布链路。"
+        "抖音不属于 GEO 菜单自动发布目标，仍走短视频 SEO 与同城内容发布链路。"
         "该模拟不代表豆包真实收录或推荐，也不能承诺一定被引用。"
     )
     user_prompt = (

@@ -739,18 +739,18 @@ class AmapPOIService:
     def _infer_city_strategy(self, city: str) -> tuple[str, str, list[dict[str, Any]]]:
         if city in self.MEGA_CITIES:
             return "超一线城市", "优先覆盖核心消费圈，再向高净值生活区扩散。", [
-                self._build_ring("core", "核心截流圈", 1.5, "0 - 1.5 公里", True),
+                self._build_ring("core", "核心承接圈", 1.5, "0 - 1.5 公里", True),
                 self._build_ring("premium", "高净值圈", 3.0, "1.5 - 3 公里"),
                 self._build_ring("guerrilla", "游击扩散圈", 5.0, "3 公里以上"),
             ]
         if city in self.STRONG_CITIES:
             return "强同城城市", "围绕主城消费带连续覆盖，再向生活区渗透。", [
-                self._build_ring("core", "核心截流圈", 1.5, "0 - 1.5 公里", True),
+                self._build_ring("core", "核心承接圈", 1.5, "0 - 1.5 公里", True),
                 self._build_ring("premium", "高净值圈", 3.0, "1.5 - 3 公里"),
                 self._build_ring("guerrilla", "游击扩散圈", 4.5, "3 公里以上"),
             ]
         return "区域型城市", "先吃透区域中心，再向外围生活区稳步扩散。", [
-            self._build_ring("core", "核心截流圈", 1.5, "0 - 1.5 公里", True),
+            self._build_ring("core", "核心承接圈", 1.5, "0 - 1.5 公里", True),
             self._build_ring("premium", "高净值圈", 3.0, "1.5 - 3 公里"),
             self._build_ring("guerrilla", "游击扩散圈", 5.0, "3 公里以上"),
         ]

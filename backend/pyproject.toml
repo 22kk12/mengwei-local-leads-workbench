@@ -1,7 +1,7 @@
-[project]
+﻿[project]
 name = "matrix-local-workbench-backend"
 version = "0.1.0"
-description = "Local-first matrix SaaS backend skeleton for 梦未同城获客系统"
+description = "Local-first matrix SaaS backend skeleton for 梦未同城增长系统"
 requires-python = ">=3.10"
 dependencies = [
   "fastapi==0.136.0",
@@ -29,3 +29,4 @@ include = ["app*"]
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+

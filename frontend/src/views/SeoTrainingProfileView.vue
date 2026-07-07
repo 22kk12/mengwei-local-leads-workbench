@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="seo-training-page">
     <section class="training-hero">
       <div>
@@ -28,11 +28,11 @@
         </template>
         <el-form label-position="top">
           <div class="form-grid two-cols">
-            <el-form-item label="资料名称"><el-input v-model="form.name" placeholder="例如：徐州装修老板资料" /></el-form-item>
+            <el-form-item label="资料名称"><el-input v-model="form.name" placeholder="例如：本地城市装修老板资料" /></el-form-item>
             <el-form-item label="启用为默认资料"><el-switch v-model="form.is_active" active-text="启用" inactive-text="备用" /></el-form-item>
             <el-form-item label="门店 / 品牌"><el-input v-model="form.brand_name" placeholder="例如：梦未装饰" /></el-form-item>
             <el-form-item label="行业"><el-input v-model="form.industry_type" placeholder="例如：本地装修" /></el-form-item>
-            <el-form-item label="城市"><el-input v-model="form.city" placeholder="例如：徐州" /></el-form-item>
+            <el-form-item label="城市"><el-input v-model="form.city" placeholder="例如：本地城市" /></el-form-item>
             <el-form-item label="行动入口"><el-input v-model="form.contact_method" placeholder="例如：发户型图做预算评估" /></el-form-item>
           </div>
           <el-form-item label="服务区域"><el-input v-model="serviceAreasText" type="textarea" :rows="2" placeholder="云龙区、泉山区、铜山区" /></el-form-item>
@@ -113,7 +113,7 @@ const form = reactive<Omit<SeoTrainingProfile, "id">>({
   name: "",
   industry_type: "本地装修",
   brand_name: "",
-  city: "徐州",
+  city: "本地城市",
   service_areas: [],
   core_services: [],
   target_customers: [],
@@ -151,7 +151,7 @@ function fillForm(profile: SeoTrainingProfile | null): void {
     name: profile?.name || "",
     industry_type: profile?.industry_type || "本地装修",
     brand_name: profile?.brand_name || "",
-    city: profile?.city || "徐州",
+    city: profile?.city || "本地城市",
     service_areas: profile?.service_areas || [],
     core_services: profile?.core_services || [],
     target_customers: profile?.target_customers || [],
@@ -257,3 +257,4 @@ onMounted(() => {
 <style scoped>
 .seo-training-page{display:flex;flex-direction:column;gap:20px}.training-hero{display:flex;justify-content:space-between;gap:24px;padding:28px;border:1px solid #dbe3ef;border-radius:24px;background:linear-gradient(135deg,#f8fafc 0%,#eef6ff 52%,#fff7ed 100%)}.training-hero h1{margin:6px 0 0;font-size:30px;color:#111827}.training-hero p{max-width:820px;margin-top:12px;color:#4b5563;line-height:1.8}.eyebrow{font-size:12px;letter-spacing:.22em;color:#2563eb;font-weight:700}.hero-actions{display:flex;min-width:360px;align-items:flex-start;gap:10px}.training-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.training-card{border-radius:20px;border-color:#e5e7eb}.card-title{display:flex;flex-direction:column;gap:4px}.card-title span{font-size:12px;color:#64748b}.form-grid,.rules-grid{display:grid;gap:16px}.two-cols,.rules-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:18px}@media (max-width:1100px){.training-hero{flex-direction:column}.hero-actions,.training-grid,.two-cols,.rules-grid{display:flex;flex-direction:column;min-width:0}}
 </style>
+

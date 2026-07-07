@@ -1,6 +1,6 @@
-# HyperFrames 本地高级渲染 Worker
+﻿# HyperFrames 本地高级渲染 Worker
 
-这个目录给桌面端客户本地运行的第 3 步【高级渲染（HyperFrames）】预留。
+这个目录给桌面端客户第 3 步【高级渲染（HyperFrames）】预留。
 
 ## 当前状态
 
@@ -38,3 +38,4 @@ npm install
 - **现在可选中 HyperFrames 模式**
 - **当前 worker 还是第一版壳**
 - **后续只需要继续升级 worker，不用再改桌面端主流程**
+

@@ -3,7 +3,7 @@
     <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
       <div>
         <p class="text-sm font-medium text-blue-600">标准作业流水线</p>
-        <h2 class="mt-1 text-2xl font-semibold text-gray-900">六步走同城获客 SOP</h2>
+        <h2 class="mt-1 text-2xl font-semibold text-gray-900">六步走同城增长 SOP</h2>
         <p class="mt-2 text-sm leading-6 text-gray-500">
           从账号池集结到商机收网，把每一步变成可点击、可执行、可追踪的导航枢纽。
         </p>

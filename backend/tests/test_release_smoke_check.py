@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import importlib.util
 from pathlib import Path
@@ -21,7 +21,7 @@ def _seed_account(
     platform: str,
     account_uid: str,
     auth_status: str,
-    target_city: str = "徐州",
+    target_city: str = "本地城市",
     area_keyword: str = "铜山区",
 ) -> None:
     payload = {
@@ -234,3 +234,4 @@ def test_release_smoke_check_warns_about_pending_task_readiness() -> None:
     messages = "\n".join(item.message for item in findings)
     assert "pending task readiness warnings" in messages
     assert "#101" in messages
+

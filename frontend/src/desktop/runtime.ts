@@ -338,7 +338,7 @@ function applyServiceState(service: ServiceName, active: boolean): void {
 async function notifyServiceToggle(result: ServiceToggleResponse): Promise<void> {
   const serviceLabel = result.service === "scheduler" ? "调度服务" : "线索监控";
   const stateLabel = result.active ? "启动" : "暂停";
-  await sendDesktopNotification("同城获客工作台", `✅ ${serviceLabel}已成功${stateLabel}`);
+  await sendDesktopNotification("同城增长工作台", `✅ ${serviceLabel}已成功${stateLabel}`);
 }
 
 async function waitForBackendHealth(): Promise<void> {
@@ -406,7 +406,7 @@ async function pollHighValueLeads(): Promise<void> {
 
 async function notifyHighValueLead(lead: LeadRecord): Promise<void> {
   await sendDesktopNotification(
-    "同城获客工作台",
+    "同城增长工作台",
     `🚨 发现高价值同城客户：${lead.lead_nickname}`,
   );
 }

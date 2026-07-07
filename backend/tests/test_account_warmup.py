@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import asyncio
 
@@ -127,7 +127,7 @@ def test_build_search_terms_auto_appends_city_and_area() -> None:
     account = type(
         "AccountStub",
         (),
-        {"target_city": "徐州", "area_keyword": "铜山区"},
+        {"target_city": "本地城市", "area_keyword": "铜山区"},
     )()
 
     terms = engine._build_search_terms(
@@ -138,7 +138,7 @@ def test_build_search_terms_auto_appends_city_and_area() -> None:
             watch_seconds_min=10,
             watch_seconds_max=60,
             auto_append_zone=True,
-            search_keywords=["紫砂壶", "探店"],
+            search_keywords=["本地产品", "探店"],
             like_rate=30,
             comment_rate=5,
             follow_rate=1,
@@ -146,7 +146,7 @@ def test_build_search_terms_auto_appends_city_and_area() -> None:
         ),
     )
 
-    assert terms == ["徐州铜山区紫砂壶", "徐州铜山区探店"]
+    assert terms == ["本地城市铜山区本地产品", "本地城市铜山区探店"]
 
 
 def test_run_batch_respects_configured_concurrency() -> None:
@@ -217,7 +217,7 @@ def test_search_surface_skips_when_no_video_list_without_clicking(monkeypatch) -
     monkeypatch.setattr(engine, "_try_open_first_video", fake_open_first_video)
     monkeypatch.setattr(engine, "_guard_against_risk_control", fake_guard)
 
-    result = asyncio.run(engine._resolve_search_result_surface(object(), keyword="徐州", account_id=7))
+    result = asyncio.run(engine._resolve_search_result_surface(object(), keyword="本地城市", account_id=7))
 
     assert result is False
     assert open_called is False
@@ -247,7 +247,7 @@ def test_search_surface_opens_first_video_only_after_video_list(monkeypatch) -> 
     monkeypatch.setattr(engine, "_try_open_first_video", fake_open_first_video)
     monkeypatch.setattr(engine, "_guard_against_risk_control", fake_guard)
 
-    result = asyncio.run(engine._resolve_search_result_surface(object(), keyword="徐州", account_id=8))
+    result = asyncio.run(engine._resolve_search_result_surface(object(), keyword="本地城市", account_id=8))
 
     assert result is True
     assert opened == [8]
@@ -294,7 +294,7 @@ def test_run_batch_isolates_single_account_crash() -> None:
                 watch_seconds_min=10,
                 watch_seconds_max=60,
                 auto_append_zone=True,
-                search_keywords=["徐州"],
+                search_keywords=["本地城市"],
                 like_rate=0,
                 comment_rate=0,
                 follow_rate=0,
@@ -304,3 +304,4 @@ def test_run_batch_isolates_single_account_crash() -> None:
     )
 
     assert engine.completed_accounts == [1, 3]
+

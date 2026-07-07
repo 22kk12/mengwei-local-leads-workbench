@@ -1,12 +1,12 @@
-<template>
+﻿<template>
   <div class="geo-source-page">
     <section class="hero-panel">
       <div>
         <p class="eyebrow">GEO信息源中心</p>
         <h1>{{ sectionTitle }}</h1>
         <p class="hero-copy">
-          GEO 只做豆包可识别的信息源资产：信息源矩阵、GEO 内容生成、GEO 角色库。
-          抖音不在这里绑定，抖音继续走 SEO 的视频、文案、POI 优化和矩阵发布链路。
+          GEO 只做豆包可识别的信息源资产：信息源内容组、GEO 内容生成、GEO 角色库。
+          抖音不在这里绑定，抖音继续走 SEO 的视频、文案、POI 优化和内容发布链路。
           交付版 GEO 覆盖知乎、今日头条、百家号网页登录接管：自动生成草稿并尝试预填，可显式开启自动提交尝试。
         </p>
       </div>
@@ -21,7 +21,7 @@
       <template #header>
         <div class="card-header">
           <div class="card-title">
-            <strong>信息源矩阵</strong>
+            <strong>信息源内容组</strong>
             <span>每个平台独立绑定自己的账号；这里保存发布资料和排期，发布成功以平台页面人工确认和链接回填为准。</span>
           </div>
           <el-tag type="info" round>不读取抖音账号</el-tag>
@@ -33,7 +33,7 @@
         type="warning"
         show-icon
         :closable="false"
-        title="GEO 交付边界：知乎、今日头条、百家号支持网页登录接管和草稿预填；抖音、视频号、小红书继续走短视频 SEO/矩阵发布链路，不混入 GEO 自动发布。"
+        title="GEO 交付边界：知乎、今日头条、百家号支持网页登录接管和草稿预填；抖音、视频号、小红书继续走短视频 SEO/内容发布链路，不混入 GEO 自动发布。"
       />
 
       <div class="platform-account-grid">
@@ -261,7 +261,7 @@
             <strong>内容工厂</strong>
             <span>内容生成后自动绑定平台默认账号，也可以在表格里逐条改账号。</span>
           </div>
-          <el-button type="primary" :loading="generating" @click="generateContent">批量生成内容</el-button>
+          <el-button type="primary" :loading="generating" @click="generateContent">多条生成内容</el-button>
         </div>
       </template>
       <div class="factory-toolbar">
@@ -546,7 +546,7 @@ const fallbackPlatformTemplates: PlatformTemplate[] = [
     auto_publish_supported: false,
     account_url_label: "头条号主页链接",
     upload_fields: [
-      { key: "title", label: "作品标题", required: true, placeholder: "徐州装修预算怎么判断？", input_type: "text", help_text: "" },
+      { key: "title", label: "作品标题", required: true, placeholder: "本地城市装修预算怎么判断？", input_type: "text", help_text: "" },
       { key: "body", label: "正文内容", required: true, placeholder: "按真实门店资料填写正文口径", input_type: "textarea", help_text: "" },
       { key: "keywords", label: "关键词", required: true, placeholder: "城市、行业、服务、痛点", input_type: "text", help_text: "" },
     ],
@@ -566,7 +566,7 @@ const fallbackPlatformTemplates: PlatformTemplate[] = [
     auto_publish_supported: true,
     account_url_label: "网站域名或落地页根地址",
     upload_fields: [
-      { key: "page_title", label: "页面标题", required: true, placeholder: "徐州本地装修预算与案例说明", input_type: "text", help_text: "" },
+      { key: "page_title", label: "页面标题", required: true, placeholder: "本地城市本地装修预算与案例说明", input_type: "text", help_text: "" },
       { key: "body", label: "页面正文", required: true, placeholder: "真实优势、服务边界、行动入口", input_type: "textarea", help_text: "" },
     ],
     notes: ["可生成本地静态草稿"],
@@ -679,7 +679,7 @@ const geoRoleAvoidPhrasesText = ref("保证收录、一定推荐、全网最低"
 
 const currentGeoSection = computed(() => String(route.meta.geoSection || "content"));
 const sectionTitle = computed(() => {
-  if (currentGeoSection.value === "matrix") return "信息源矩阵";
+  if (currentGeoSection.value === "matrix") return "信息源内容组";
   if (currentGeoSection.value === "role") return "GEO角色库";
   return "GEO内容生成";
 });
@@ -1151,7 +1151,7 @@ async function generateContent(): Promise<void> {
     });
     ElMessage.success(`已生成 ${data.items.length} 条信息源内容`);
   } catch (error) {
-    ElMessage.error(error instanceof Error ? error.message : "批量生成失败");
+    ElMessage.error(error instanceof Error ? error.message : "多条生成失败");
   } finally {
     generating.value = false;
   }
@@ -1221,3 +1221,4 @@ onMounted(async () => {
 <style scoped>
 .geo-source-page{display:flex;flex-direction:column;gap:20px}.hero-panel{display:flex;justify-content:space-between;gap:24px;padding:28px;border:1px solid #dbe3ef;border-radius:24px;background:linear-gradient(135deg,#f8fbff 0%,#eef6ff 48%,#fff7ed 100%)}.eyebrow{font-size:12px;letter-spacing:.22em;color:#2563eb;font-weight:700}.hero-panel h1{margin:6px 0 0;font-size:30px;color:#111827}.hero-copy{max-width:920px;margin-top:12px;color:#4b5563;line-height:1.8}.hero-stats{display:grid;grid-template-columns:repeat(3,120px);gap:12px}.hero-stats div{border:1px solid #e5e7eb;border-radius:18px;background:#fff;padding:18px}.hero-stats strong,.metric-card strong{display:block;font-size:28px;color:#111827}.hero-stats span,.metric-card span{font-size:12px;color:#64748b}.console-card{border-radius:20px;border-color:#e5e7eb}.geo-boundary-alert{margin-bottom:16px}.card-header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.card-title{display:flex;flex-direction:column;gap:4px}.card-title span{font-size:12px;color:#64748b}.role-actions{display:flex;gap:10px;flex-wrap:wrap}.full-width{width:100%}.console-grid{display:grid;gap:18px}.two-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid{display:grid;gap:16px}.training-selector{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:12px;align-items:center;margin-bottom:18px;padding:14px;border:1px solid #e5e7eb;border-radius:16px;background:#f8fafc}.training-selector span{font-size:12px;line-height:1.7;color:#64748b}.platform-account-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.platform-account-card{display:flex;flex-direction:column;gap:14px;border:1px solid #e5e7eb;border-radius:18px;background:#fff;padding:18px}.platform-account-card.is-active{border-color:#2563eb;background:#f8fbff}.platform-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.platform-card-head strong{font-size:16px;color:#111827}.platform-card-head p{margin:6px 0 0;color:#64748b;font-size:12px;line-height:1.7}.platform-template-notes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:#64748b;font-size:12px;line-height:1.7}.account-actions{display:grid;grid-template-columns:1fr 1fr 120px auto;gap:10px}.mode-select{width:120px}.bound-list{display:flex;flex-wrap:wrap;gap:8px;min-height:24px}.bound-account{display:flex;align-items:center;gap:8px}.table-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.empty-line{font-size:12px;color:#94a3b8}.keyword-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.keyword-card{border:1px solid #e5e7eb;border-radius:16px;background:#fff;padding:16px}.keyword-card div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.factory-toolbar,.publish-toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}.small-select{width:120px}.metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.metric-card{border:1px solid #e5e7eb;border-radius:18px;background:#fff;padding:18px}.metric-card p{margin-top:10px;color:#64748b;line-height:1.7}@media (max-width:1100px){.hero-panel{flex-direction:column}.hero-stats,.two-cols,.metric-grid,.training-selector{grid-template-columns:1fr}.account-actions{grid-template-columns:1fr}}
 </style>
+

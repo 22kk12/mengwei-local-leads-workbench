@@ -1,9 +1,9 @@
-<template>
+﻿<template>
   <div class="space-y-6">
     <section class="rounded-lg bg-white p-6 shadow-sm">
       <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div>
-          <h2 class="text-2xl font-semibold text-gray-900">矩阵客服与商机监控</h2>
+          <h2 class="text-2xl font-semibold text-gray-900">内容组客服与商机监控</h2>
           <p class="mt-3 text-sm leading-6 text-gray-600">
             仅展示系统判定为中意向与高意向的有效私域线索。桌面版原生报警由后台守护负责，
             当前页面专注于商机筛选、查看与跟进。

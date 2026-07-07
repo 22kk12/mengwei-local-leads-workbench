@@ -175,7 +175,7 @@
         <div class="rounded-lg border border-gray-100 bg-blue-50 p-5">
           <p class="text-sm text-gray-500">当前调度策略</p>
           <p class="mt-3 text-base font-semibold text-blue-700">
-            矩阵日上限 {{ dispatchRules.matrixDailyPublishLimit }} 条 / 发布并发 {{ dispatchRules.maxPublishConcurrent }}
+            内容组日上限 {{ dispatchRules.matrixDailyPublishLimit }} 条 / 发布并发 {{ dispatchRules.maxPublishConcurrent }}
           </p>
           <p class="mt-2 text-xs text-blue-600">
             单号日上限 {{ dispatchRules.dailyPublishLimitPerAccount }} 条 / 活跃时间
@@ -292,7 +292,7 @@
           type="success"
           :closable="false"
           show-icon
-          title="小红书已进入交付版 SEO 矩阵链路。"
+          title="小红书已进入交付版 SEO 内容组链路。"
           description="当前支持账号接管、任务调度、自动尝试发布和失败转人工确认；真实发布仍以页面核验和运营回填为准。"
         />
       </el-card>
@@ -301,7 +301,7 @@
         <div class="flex items-center justify-between gap-3">
           <div>
             <h3 class="text-lg font-semibold text-gray-900">运行健康快照</h3>
-            <p class="mt-2 text-sm text-gray-500">用于快速判断当前是否适合继续批量投放，优先看失败堆积和人工挂起量。</p>
+            <p class="mt-2 text-sm text-gray-500">用于快速判断当前是否适合继续多条投放，优先看失败堆积和人工挂起量。</p>
           </div>
           <el-tag :type="runtimeQueue.failed > 0 ? 'danger' : 'success'" round>
             {{ runtimeQueue.failed > 0 ? `${runtimeQueue.failed} 条失败待处理` : "失败队列正常" }}
@@ -358,7 +358,7 @@
               </div>
               <p class="mt-2 text-sm leading-6 text-gray-700">{{ item.message }}</p>
               <p class="mt-2 text-xs text-gray-500">
-                {{ warningRouteLabel(item) }}。建议用 SEO 矩阵重新生成任务，或进入编辑补齐账号、文案和 POI。
+                {{ warningRouteLabel(item) }}。建议用 SEO 内容组重新生成任务，或进入编辑补齐账号、文案和 POI。
               </p>
             </div>
           </div>
@@ -457,7 +457,7 @@
           :closable="false"
           show-icon
           title="只补当前这一条任务"
-          description="缺账号补账号，缺视频补剪辑后视频路径，缺 POI 补地标，缺文案补文案；不会批量改其他任务。"
+          description="缺账号补账号，缺视频补剪辑后视频路径，缺 POI 补地标，缺文案补文案；不会多条改其他任务。"
         />
         <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-blue-100 bg-blue-50 p-3">
           <span class="text-sm text-blue-700">优先自动选择匹配平台、城市和区域的账号与 POI；视频只复用任务已有路径。</span>
@@ -664,7 +664,7 @@
       </template>
     </el-dialog>
 
-    <el-dialog v-model="dispatchRuleVisible" title="矩阵运营调度规则" width="760px">
+    <el-dialog v-model="dispatchRuleVisible" title="内容组运营调度规则" width="760px">
       <div class="space-y-5">
         <el-form label-position="top">
           <div class="grid gap-4 md:grid-cols-3">
@@ -674,7 +674,7 @@
             <el-form-item label="发布最大并发">
               <el-input-number v-model="dispatchRules.maxPublishConcurrent" :min="1" :max="3" class="!w-full" size="large" />
             </el-form-item>
-            <el-form-item label="矩阵每日发布上限">
+            <el-form-item label="内容组每日发布上限">
               <el-input-number v-model="dispatchRules.matrixDailyPublishLimit" :min="1" :max="200" class="!w-full" size="large" />
             </el-form-item>
             <el-form-item label="单账号每日发布上限">
@@ -1117,7 +1117,7 @@ const copyUsageStats = computed(() =>
     })),
 );
 const commercialReadinessLabel = computed(() => {
-  if (commercialReadiness.level === "ok") return "可以小批量试跑";
+  if (commercialReadiness.level === "ok") return "可以小多条试跑";
   if (commercialReadiness.level === "error") return "暂不建议试跑";
   return "可试跑但需盯盘";
 });
@@ -1971,12 +1971,12 @@ async function deleteTaskBatch(): Promise<void> {
     });
     const payload = await response.json().catch(() => ({}));
     if (!response.ok) {
-      throw new Error(payload.detail || "批量删除任务失败");
+      throw new Error(payload.detail || "多条删除任务失败");
     }
     ElMessage.success(`已删除 ${payload.deleted_count ?? 0} 条任务`);
     await loadTasks();
   } catch (error) {
-    ElMessage.error(error instanceof Error ? error.message : "批量删除任务失败");
+    ElMessage.error(error instanceof Error ? error.message : "多条删除任务失败");
   } finally {
     actionLoading.value = false;
   }

@@ -1,4 +1,4 @@
-export interface WorkflowStep {
+﻿export interface WorkflowStep {
   title: string;
   summary: string;
   guide: string;
@@ -8,7 +8,7 @@ export interface WorkflowStep {
 export const workflowSteps: WorkflowStep[] = [
   {
     title: "账号池集结",
-    summary: "接管矩阵账号，构建本地可控执行池",
+    summary: "接管账号组，构建本地可控执行池",
     guide: "先在账号管理里完成扫码接管，至少准备 3 到 5 个可用账号，再进入后续流水线。",
     backend: "系统会通过本地隔离环境保存账号登录态，并对每个账号建立独立执行上下文，供后续调度与巡逻复用。",
   },
@@ -20,15 +20,15 @@ export const workflowSteps: WorkflowStep[] = [
   },
   {
     title: "源视频入库",
-    summary: "上传一条真实素材，作为批量投放母本",
+    summary: "上传一条真实素材，作为多条投放母本",
     guide: "上传一段真实到店、真实工艺或真实场景视频，时长控制在平台常见推荐区间内。",
-    backend: "系统会将源视频写入本地缓存目录，并作为后续视频混淆与批量派发的统一母本素材。",
+    backend: "系统会将源视频写入本地缓存目录，并作为后续视频混淆与多条派发的统一母本素材。",
   },
   {
     title: "AI 造弹药",
     summary: "拓词、裂变、混淆，一次生成多份内容资产",
-    guide: "先用智能助手拓词，再填充五维矩阵，随后执行视频指纹重写，准备批量入队。",
-    backend: "同城获客大模型负责矩阵拓词与文案生成，底层 FFmpeg 引擎清除元数据并微调视频参数，生成大量防重复原创素材。",
+    guide: "先用智能助手拓词，再填充五维内容库，随后执行视频指纹重写，准备多条入队。",
+    backend: "同城增长模型负责内容拓词与文案生成，底层 FFmpeg 引擎清除元数据并微调视频参数，生成大量防重复原创素材。",
   },
   {
     title: "盲盒分派",
