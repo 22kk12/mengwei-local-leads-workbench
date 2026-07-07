@@ -268,7 +268,7 @@ class AmapPOIService:
     REQUEST_RETRIES = 3
 
     MEGA_CITIES = {"北京", "上海", "广州", "深圳", "杭州", "成都", "重庆", "武汉", "苏州", "南京"}
-    STRONG_CITIES = {"无锡", "宜兴", "常州", "宁波", "嘉兴", "东莞", "佛山", "青岛", "厦门", "合肥"}
+    STRONG_CITIES = {"无锡", "本地城市", "常州", "宁波", "嘉兴", "东莞", "佛山", "青岛", "厦门", "合肥"}
 
     def __init__(self, settings: Settings | None = None) -> None:
         self.settings = settings or get_settings()

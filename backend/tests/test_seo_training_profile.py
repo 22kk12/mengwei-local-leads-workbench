@@ -92,7 +92,7 @@ def test_fission_assist_uses_active_training_profile_when_llm_unavailable(client
     assert "老房翻新" in combined
     assert "预算超支" in combined
     assert "云龙区 120 平老房翻新" in combined
-    assert "紫砂" not in combined
+    assert "本地产品" not in combined
 
 
 def test_fission_director_script_passes_training_context_to_persona_generation(client, monkeypatch) -> None:

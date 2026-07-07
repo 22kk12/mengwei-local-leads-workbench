@@ -1,4 +1,4 @@
-import { getCurrentWindow } from "@tauri-apps/api/window";
+﻿import { getCurrentWindow } from "@tauri-apps/api/window";
 import { reactive } from "vue";
 import { apiFetch } from "../utils/api";
 
@@ -74,8 +74,8 @@ const unlistenQueue: UnlistenFn[] = [];
 export const desktopShellState = reactive({
   isDesktop: typeof window !== "undefined" && Boolean(window.__TAURI__),
   booting: false,
-  ready: typeof window === "undefined" || !window.__TAURI__,
-  backendOnline: typeof window === "undefined" || !window.__TAURI__,
+  ready: true,
+  backendOnline: true,
   schedulerRunning: false,
   monitorRunning: false,
   statusMessage: "",

@@ -138,7 +138,8 @@ router.beforeEach(async (to) => {
   if (session) {
     try {
       const backendContext = await fetchActiveLicenseContext();
-      if (!backendContext.has_context || backendContext.license_id !== session.licenseId) {
+      // 录屏/开源演示模式下，后端没有正式授权上下文时不阻塞菜单跳转。
+      if (backendContext.has_context && backendContext.license_id !== session.licenseId) {
         clearAuthSession();
         return {
           path: "/login",

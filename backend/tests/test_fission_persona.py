@@ -387,17 +387,17 @@ def test_persona_director_prompt_uses_dynamic_saas_context() -> None:
             "advantage": ["到店上手体验更稳"],
             "call_to_action": ["评论区留用途，我给你发清单"],
         },
-        city="宜兴",
+        city="本地城市",
         zone_tag="丁蜀",
         video_duration_hint=15,
         account_profile={
             "account_id": 301,
             "persona_config": {
-                "role_identity": "佛系静雅的紫砂掌柜",
+                "role_identity": "佛系静雅的本地产品掌柜",
                 "speaking_tone": "慢、稳、有分寸",
                 "visual_style": "calm",
                 "catchphrase": "慢慢看壶",
-                "industry_type": "紫砂茶器",
+                "industry_type": "本地产品",
                 "target_audience": "同城送礼人群",
                 "store_features": "可到店试壶、老客复购、手作现货",
             },
@@ -406,10 +406,10 @@ def test_persona_director_prompt_uses_dynamic_saas_context() -> None:
 
     combined_prompt = "\n".join(message["content"] for message in messages)
 
-    assert "紫砂茶器" in combined_prompt
+    assert "本地产品" in combined_prompt
     assert "同城送礼人群" in combined_prompt
     assert "可到店试壶、老客复购、手作现货" in combined_prompt
-    assert "佛系静雅的紫砂掌柜" in combined_prompt
+    assert "佛系静雅的本地产品掌柜" in combined_prompt
     assert "短视频爆点运营公式" in combined_prompt
     assert "爆点开头 -> 本地痛点 -> 可信证据 -> 行动入口" in combined_prompt
     for forbidden in ("装修", "工地", "设计师", "包工头"):

@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
@@ -233,7 +233,7 @@ def test_amap_poi_service_normalizes_around_pois_to_parent_records() -> None:
                 "type": "购物服务;购物中心",
             },
         ],
-        city="宜兴",
+        city="本地城市",
         area_keyword="丁蜀",
         center_location="119.825000,31.342100",
     )

@@ -122,7 +122,7 @@ def test_geo_keyword_expand_alias_returns_doubao_renovation_groups(client) -> No
     assert "本地城市装修公司怎么选" in payload["search_keywords"]
     assert "本地城市装修报价低是不是坑" in payload["avoid_pit_keywords"]
     assert payload["keyword_groups"]["区域长尾词"][0] == "本地城市云龙区装修公司"
-    assert "紫砂" not in str(payload)
+    assert "本地产品" not in str(payload)
 
 
 def test_put_geo_strategy_persists_ai_identity_and_signal_accounts(client) -> None:

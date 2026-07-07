@@ -47,7 +47,7 @@ def test_dedupe_poi_records_keeps_one_parent_for_nearby_sub_landmarks() -> None:
         {"id": "a5", "name": "中骏云景台1栋", "location": "119.820100,31.340100"},
     ]
 
-    deduped = dedupe_poi_records(records, city="宜兴", zone_tag="丁蜀")
+    deduped = dedupe_poi_records(records, city="本地城市", zone_tag="丁蜀")
 
     assert len(deduped) == 1
     assert deduped[0]["parent_name"] == "中骏云景台"
@@ -76,7 +76,7 @@ def test_dedupe_poi_records_does_not_merge_different_parent_landmarks() -> None:
         {"id": "a3", "name": "中骏天荟", "location": "119.822000,31.341000"},
     ]
 
-    deduped = dedupe_poi_records(records, city="宜兴", zone_tag="丁蜀")
+    deduped = dedupe_poi_records(records, city="本地城市", zone_tag="丁蜀")
 
     assert {item["parent_name"] for item in deduped} == {"中骏云景台", "中骏世界城", "中骏天荟"}
 
@@ -151,7 +151,7 @@ def test_dedupe_poi_records_skips_existing_parent_in_second_batch() -> None:
     deduped = dedupe_poi_records(
         new_batch,
         existing_records=existing,
-        city="宜兴",
+        city="本地城市",
         zone_tag="丁蜀",
     )
 
@@ -164,11 +164,11 @@ def test_build_poi_mount_search_candidates_degrades_from_parent_to_area_terms() 
             "name": "中骏云景台一期东门",
             "business_area": "城南商圈",
             "street": "丁蜀街道",
-            "district": "宜兴市",
+            "district": "本地城市市",
         },
-        city="宜兴",
+        city="本地城市",
         zone_tag="丁蜀",
     )
 
-    assert candidates == ["中骏云景台", "城南商圈", "丁蜀街道", "宜兴市", "丁蜀"]
+    assert candidates == ["中骏云景台", "城南商圈", "丁蜀街道", "本地城市市", "丁蜀"]
 

@@ -214,11 +214,11 @@ def test_business_poi_fetch_appends_only_new_parent_pois_on_second_batch(client,
 
     first_response = client.post(
         "/api/v1/business/poi/fetch",
-        json={"city": "宜兴", "area_keyword": "丁蜀"},
+        json={"city": "本地城市", "area_keyword": "丁蜀"},
     )
     second_response = client.post(
         "/api/v1/business/poi/fetch",
-        json={"city": "宜兴", "area_keyword": "丁蜀"},
+        json={"city": "本地城市", "area_keyword": "丁蜀"},
     )
 
     assert first_response.status_code == 200
@@ -238,7 +238,7 @@ def test_business_poi_fetch_appends_only_new_parent_pois_on_second_batch(client,
     assert second_payload["zone_deployable_count"] >= 1
     assert 0 < second_payload["coverage_rate"] <= 1
 
-    assets_response = client.get("/api/v1/business/poi/assets?city=宜兴&zone_tag=丁蜀")
+    assets_response = client.get("/api/v1/business/poi/assets?city=本地城市&zone_tag=丁蜀")
     assert assets_response.status_code == 200
     payload = assets_response.json()
     assert payload["count"] == 5

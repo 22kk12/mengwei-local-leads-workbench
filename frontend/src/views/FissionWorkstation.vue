@@ -38,7 +38,7 @@
         <el-row :gutter="20">
           <el-col :xs="24" :md="10">
             <el-form-item label="行业关键词">
-              <el-input v-model="strategyForm.keyword" placeholder="例如：紫砂茶器、婚礼策划、宠物服务" />
+              <el-input v-model="strategyForm.keyword" placeholder="例如：本地产品、婚礼策划、宠物服务" />
             </el-form-item>
           </el-col>
           <el-col :xs="24" :md="8">
@@ -550,7 +550,7 @@
         <el-input
           v-model="assistantKeyword"
           size="large"
-          placeholder="输入行业词，例如：紫砂茶器、婚礼策划、宠物服务"
+          placeholder="输入行业词，例如：本地产品、婚礼策划、宠物服务"
           @keyup.enter="fetchAssistantSuggestions"
         />
         <el-button type="primary" :loading="assistantLoading" @click="fetchAssistantSuggestions">开始拓词</el-button>
@@ -762,7 +762,7 @@ const matrixColumns = [
   {
     key: "subject",
     label: "2. 用户问题词",
-    placeholder: "例如：同城门店怎么选、预算怎么判断、泥料怎么看",
+    placeholder: "例如：同城门店怎么选、预算怎么判断、材质怎么看",
     help: "对应 2-6 秒：把用户正在纠结的问题说出来。",
   },
   {
